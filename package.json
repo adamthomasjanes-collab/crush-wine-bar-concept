@@ -1,0 +1,20 @@
+{
+  "name": "crush-wine-bar-concept-qa",
+  "private": true,
+  "scripts": {
+    "qa:install": "playwright install chromium",
+    "qa:smoke": "playwright test --config=qa/playwright.config.js --grep-invert @visual",
+    "qa:live": "playwright test --config=qa/playwright.config.js --grep-invert @visual",
+    "qa:headed": "playwright test --config=qa/playwright.config.js --grep-invert @visual --headed --workers=1",
+    "qa:ui": "playwright test --config=qa/playwright.config.js --ui",
+    "qa:visual": "playwright test --config=qa/playwright.config.js --grep @visual",
+    "qa:visual:update": "playwright test --config=qa/playwright.config.js --grep @visual --update-snapshots",
+    "qa:report": "playwright show-report qa/playwright-report",
+    "qa:diagnose-overflow": "playwright test --config=qa/playwright.config.js overflow-diagnostic.spec.js",
+    "serve:qa": "node tools/serve-qa.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "latest",
+    "@playwright/test": "latest"
+  }
+}

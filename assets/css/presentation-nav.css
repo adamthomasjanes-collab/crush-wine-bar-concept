@@ -1,0 +1,48 @@
+:root{--presentation-nav-height:42px;--presentation-nav-bg:#120b0d;--presentation-nav-line:rgba(199,164,106,.28);--presentation-nav-gold:#c7a46a;--presentation-nav-text:#eee8e1}
+.presentation-nav{position:sticky;top:0;z-index:30000;width:100%;height:var(--presentation-nav-height);background:var(--presentation-nav-bg);border-bottom:1px solid var(--presentation-nav-line);font-family:"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif}
+.presentation-nav__inner{height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;margin:0}
+.presentation-nav a{position:relative;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;gap:.55rem;padding:0 1rem;color:var(--presentation-nav-text);border-left:1px solid rgba(199,164,106,.14);text-decoration:none;font-size:.69rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase;white-space:nowrap}
+.presentation-nav a:first-child{border-left:0}.presentation-nav a:hover{background:rgba(255,255,255,.035)}
+.presentation-nav a span{color:var(--presentation-nav-gold);font-size:.62rem;font-weight:900;letter-spacing:.08em}
+.presentation-nav a[aria-current="page"]{color:#fff}.presentation-nav a[aria-current="page"]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--presentation-nav-gold)}
+.presentation-nav a:focus-visible{outline:3px solid #fff!important;outline-offset:-4px!important;box-shadow:inset 0 0 0 6px #5b1f2b!important}
+/* Keep each experience's own navigation directly beneath the presentation rail. */
+.presentation-nav + .pm-nav{top:var(--presentation-nav-height)}
+.presentation-nav + .crush-nav,.presentation-nav ~ .crush-nav{top:var(--presentation-nav-height)!important}
+.presentation-nav + .menu-site-nav,.presentation-nav ~ .menu-site-nav{top:var(--presentation-nav-height)!important}
+body.restaurant-page .crush-nav{top:var(--presentation-nav-height)!important}
+/* Food/Wine chapter rail follows both stacked navigation bars. */
+body:has(.presentation-nav) .menu-jump{top:calc(var(--presentation-nav-height) + 70px)!important}
+body:has(.presentation-nav) .menu-section{scroll-margin-top:calc(var(--presentation-nav-height) + 142px)!important}
+@media(max-width:760px){:root{--presentation-nav-height:38px}.presentation-nav a{gap:.35rem;padding:0 .45rem;font-size:.61rem;letter-spacing:.055em}.presentation-nav a span{font-size:.55rem}.presentation-nav a[aria-current="page"]:after{height:2px}body:has(.presentation-nav) .menu-jump{top:calc(var(--presentation-nav-height) + 72px)!important}.presentation-nav + .pm-nav{top:var(--presentation-nav-height)}}
+@media(max-width:420px){.presentation-nav a{font-size:.57rem}.presentation-nav a span{display:none}}
+
+/* Restaurant homepage: let the presentation rail orient the viewer at the top,
+   then get out of the way once the guest begins browsing the restaurant. */
+.presentation-nav--auto-hide{
+  transition:transform .28s ease,visibility .28s ease;
+  will-change:transform;
+}
+body.presentation-nav-hidden .presentation-nav--auto-hide{
+  transform:translateY(-100%);
+  visibility:hidden;
+}
+body.presentation-nav-hidden .crush-nav{
+  top:0!important;
+}
+/* At the narrowest handset width, keep the restaurant header in the sticky
+   layer after the presentation rail clears. The explicit position prevents
+   the rail offset from winning the mobile cascade. */
+@media(max-width:360px){
+  body.restaurant-page:not(.presentation-nav-hidden) .crush-nav{
+    position:sticky!important;
+    top:var(--presentation-nav-height)!important;
+  }
+  body.restaurant-page.presentation-nav-hidden .crush-nav{
+    position:sticky!important;
+    top:0!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .presentation-nav--auto-hide{transition:none}
+}

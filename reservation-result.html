@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow,noarchive" name="robots"/>
+<title>Crush reservation response</title>
+<link href="assets/crush-favicon.png" rel="icon" type="image/png"/>
+<link href="assets/css/accessibility.css" rel="stylesheet"/></head>
+<body>
+<script>
+(function () {
+  const p = new URLSearchParams(window.location.search);
+  const payload = {
+    source: 'crush-reservation-result',
+    ok: p.get('ok') === '1',
+    kind: p.get('kind') || 'reservation',
+    message: p.get('message') || '',
+    reservationId: p.get('reservationId') || '',
+    requestToken: p.get('requestToken') || ''
+  };
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(payload, window.location.origin);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

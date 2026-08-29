@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2e1017">
+<meta name="robots" content="noindex,nofollow">
+<title>Crush — Presenter Companion</title>
+<style>
+:root{--paper:#faf7f1;--ink:#1d1a19;--muted:#686562;--burgundy:#5b1f2b;--cabernet:#2e1017;--gold:#745126;--line:#d8cbbd;--white:#fff;--shadow:0 10px 30px rgba(29,26,25,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}a{color:inherit}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px;border:2px solid var(--burgundy)}
+header{background:var(--cabernet);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 20px}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#d9bd8d}.title{margin:8px 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,8vw,3.2rem);line-height:.98;font-weight:500}.lede{margin:0;color:#efe8df;max-width:42rem}.route-chip{display:inline-flex;margin-top:14px;padding:7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:.8rem;color:#fff}
+nav{position:sticky;top:0;z-index:20;background:rgba(250,247,241,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.tabs{display:flex;min-width:max-content;padding:8px 10px;gap:5px}.tab{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.02em}.tab[aria-selected="true"]{background:var(--burgundy);color:#fff}.tab:focus-visible,.control:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #111;outline-offset:3px}
+main{max-width:780px;margin:0 auto;padding:18px 14px 80px}.panel[hidden]{display:none}.section-intro{margin:4px 2px 18px}.section-intro h2{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;line-height:1.05;margin:0 0 6px}.section-intro p{margin:0;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;margin:0 0 12px;box-shadow:var(--shadow);overflow:hidden}.card .body{padding:16px}.num{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);font-weight:900}.card h3{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;line-height:1.12;margin:5px 0 8px}.card p{margin:7px 0}.cue{background:#f3ece5;border-left:4px solid var(--burgundy);padding:11px 12px;margin:12px 0 0;border-radius:0 8px 8px 0;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}.do{font-weight:800;color:var(--burgundy)}.small{font-size:.88rem;color:var(--muted)}
+.route{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start}.route+.route{margin-top:14px}.dot{width:32px;height:32px;border-radius:50%;background:var(--burgundy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.8rem}.route h3{font-family:Georgia,"Times New Roman",serif;margin:1px 0 3px;font-size:1.2rem}.route p{margin:0;color:var(--muted)}
+.price{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.price strong{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem}.recommended{border:2px solid var(--burgundy)}.badge{display:inline-block;padding:4px 7px;border-radius:999px;background:var(--burgundy);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+details{border-top:1px solid var(--line)}details:first-of-type{border-top:0}summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:800;display:flex;justify-content:space-between;gap:14px;align-items:center}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.4rem;color:var(--burgundy);line-height:1}details[open] summary::after{content:"–"}.answer{padding:0 16px 16px;color:var(--ink)}.answer p:first-child{margin-top:0}.answer .cue{margin-top:8px}
+.search-wrap{position:relative;margin:0 0 14px}.search{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:13px 42px 13px 14px;color:var(--ink)}.search:focus{border-color:var(--burgundy)}.search-count{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:.76rem;color:var(--muted)}
+.rules{display:grid;gap:9px}.rule{padding:12px 13px;background:var(--cabernet);color:#fff;border-radius:10px;font-weight:750}.rule strong{color:#e7c991}.term{padding:14px 0;border-bottom:1px solid var(--line)}.term:last-child{border-bottom:0}.term h3{margin:0 0 4px;font-size:1rem}.term p{margin:0;color:var(--muted)}
+.quickbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:8px;background:rgba(46,16,23,.96);padding:8px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22)}.control{flex:1;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;padding:10px 8px;font-size:.78rem;font-weight:800}.control.primary{background:#fff;color:var(--burgundy)}
+@media(min-width:700px){header{padding-left:28px;padding-right:28px}main{padding-left:20px;padding-right:20px}.quickbar{left:50%;right:auto;width:520px;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:700px){
+  .tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem;
+    overflow:visible;
+  }
+  .tab{
+    flex:1 1 calc(33.333% - .4rem);
+    min-width:0;
+    min-height:44px;
+    white-space:normal;
+    text-align:center;
+  }
+}
+</style>
+
+<style>
+@media(max-width:700px){
+  nav{overflow-x:hidden}
+  .tabs{
+    min-width:0!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:.4rem!important;
+    padding:8px 10px!important;
+  }
+  .tab{
+    min-width:0!important;
+    width:100%!important;
+    min-height:44px!important;
+    white-space:normal!important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="eyebrow">Private presenter companion</div>
+<h1 class="title">Crush pitch notes</h1>
+<p class="lede">A glanceable guide for the presentation, pricing, difficult questions, and next steps. Not part of the client-facing site.</p>
+<div class="route-chip">Proposal → Restaurant → Food/Wine → Dashboard → Pricing → Conversation</div>
+</header>
+<nav aria-label="Presenter sections"><div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" aria-controls="route" id="tab-route">Walkthrough</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="talk" id="tab-talk">Talking points</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="pricing" id="tab-pricing">Pricing</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="questions" id="tab-questions">Questions</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="terms" id="tab-terms">Terms</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="rules" id="tab-rules">Rules</button>
+</div></nav>
+<main id="main">
+<section class="panel" id="route" role="tabpanel" aria-labelledby="tab-route">
+<div class="section-intro"><h2>The route</h2><p>Use Proposal as home base. Demonstrate proof, then come back. Aim for roughly 12–15 minutes before pricing.</p></div>
+<div class="card"><div class="body">
+<div class="route"><div class="dot">1</div><div><h3>Proposal opening</h3><p>Crush already has the hard part. Establish the gap between the restaurant and what comes across online.</p></div></div>
+<div class="route"><div class="dot">2</div><div><h3>Restaurant reveal</h3><p>“Rather than keep describing what I mean, I built it.” Let the page breathe. Show atmosphere, food/wine, events and reservations.</p></div></div>
+<div class="route"><div class="dot">3</div><div><h3>Back to Proposal</h3><p>Reservations: keep OpenTable. Private events: make the opportunity obvious and inquiry easy.</p></div></div>
+<div class="route"><div class="dot">4</div><div><h3>Food + Wine proof</h3><p>Food demonstrates navigation and special menus. Wine proves a lot of information can remain coherent.</p></div></div>
+<div class="route"><div class="dot">5</div><div><h3>Connected publishing</h3><p>Use Duckhorn. One record feeds every approved place it belongs.</p></div></div>
+<div class="route"><div class="dot">6</div><div><h3>Dashboard reveal</h3><p>“This is the other half of the idea.” Show one complete workflow, not every sidebar item.</p></div></div>
+<div class="route"><div class="dot">7</div><div><h3>Packages</h3><p>Only now show $4,500 / $7,500 / $11,500. Recommend Growth unless Signature solves a real staff problem.</p></div></div>
+<div class="route"><div class="dot">8</div><div><h3>Conversation</h3><p>Do not force a decision. The win is: “Yeah, let’s talk about doing this.”</p></div></div>
+</div></div>
+</section>
+
+<section class="panel" id="talk" role="tabpanel" aria-labelledby="tab-talk" hidden>
+<div class="section-intro"><h2>Talking points</h2><p>Not a script. These are the lines and ideas worth remembering.</p></div>
+<div class="card"><div class="body"><div class="num">Opening</div><h3>Crush already has the hard part.</h3><p>The restaurant, food, wine, atmosphere and photography do not need reinvented. The opportunity is making more of that strength come across online.</p><div class="cue">“Instead of sending you a proposal full of promises, I built what I thought that experience could look like.”</div></div></div>
+<div class="card"><div class="body"><div class="num">Diagnosis</div><h3>Small moments are business moments.</h3><p>Someone choosing Friday night, looking for the menu, checking what is happening, reserving a table or considering a private dinner.</p><div class="cue">“Those are small moments, but they’re business moments.”</div></div></div>
+<div class="card"><div class="body"><div class="num">Restaurant reveal</div><h3>Stop explaining. Show it.</h3><div class="cue">“And at some point I realized there wasn’t much value in me continuing to describe this to you. So I built it.”</div><p class="small">After opening the site, pause. Do not narrate every component.</p></div></div>
+<div class="card"><div class="body"><div class="num">Reservations</div><h3>Keep what works.</h3><div class="cue">“OpenTable works. Keep OpenTable. The opportunity is everything around that handoff.”</div></div></div>
+<div class="card"><div class="body"><div class="num">Wine</div><h3>The website should rise to the content.</h3><div class="cue">“Instead of simplifying the wine program to make the website easier, the website needs to be good enough to handle the wine program.”</div></div></div>
+<div class="card"><div class="body"><div class="num">Connected publishing</div><h3>One source, approved placements.</h3><div class="cue">“Enter it once. Let the website use it everywhere it belongs.”</div></div></div>
+<div class="card"><div class="body"><div class="num">Dashboard</div><h3>The other half of the idea.</h3><div class="cue">“The public site can be sophisticated. That doesn’t mean the staff interface should be.”</div><p>Be clear: this is a working front-end concept of the staff experience, not a secretly completed production backend.</p></div></div>
+<div class="card"><div class="body"><div class="num">Before pricing</div><h3>Summarize the whole project.</h3><div class="cue">“There are really two things here: what guests experience, and what your team has to deal with behind it. I wanted both sides to get easier.”</div></div></div>
+</section>
+
+<section class="panel" id="pricing" role="tabpanel" aria-labelledby="tab-pricing" hidden>
+<div class="section-intro"><h2>Pricing</h2><p>Do not defend the numbers before anyone objects. Explain the difference in scope.</p></div>
+<div class="card"><div class="body"><div class="price"><div><span class="num">Foundation</span><h3>Public website</h3></div><strong>$4,500</strong></div><p>Build the new website properly and establish the core guest experience.</p><p class="small">Deposit: $2,250 kickoff / $2,250 before launch.</p></div></div>
+<div class="card recommended"><div class="body"><div class="price"><div><span class="badge">Recommended</span><h3>Growth</h3></div><strong>$7,500</strong></div><p>Connect frequently changing content instead of treating events, special menus and homepage content as unrelated pages.</p><div class="cue">“Growth is where I think the best value probably is for Crush.”</div><p class="small">Deposit: $3,750 kickoff / $3,750 before launch.</p></div></div>
+<div class="card"><div class="body"><div class="price"><div><span class="num">Signature</span><h3>Staff-side system</h3></div><strong>$11,500</strong></div><p>The larger build based on the Dashboard concept and agreed operational functionality.</p><div class="cue">“It’s cool. I also don’t think you should buy it just because I built a cool demo of it.”</div><p class="small">Payment: $5,750 kickoff / $2,875 functional approval / $2,875 before launch.</p></div></div>
+<div class="card"><div class="body"><h3>If the price gets a reaction</h3><div class="cue">“Is that higher than you were expecting?”</div><p>Get information before you explain or negotiate.</p></div></div>
+<div class="card"><div class="body"><h3>If Growth is too much</h3><p>Move to Foundation by reducing scope.</p><p class="do">Never reduce price without reducing scope.</p></div></div>
+</section>
+
+<section class="panel" id="questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+<div class="section-intro"><h2>Questions & objections</h2><p>Search, tap the question, glance at the response, then return to the conversation.</p></div>
+<div class="search-wrap"><label class="skip" for="qsearch">Search questions</label><input class="search" id="qsearch" type="search" placeholder="Search: AI, cheaper, ownership…"><span class="search-count" id="qcount"></span></div>
+<div class="card" id="question-list">
+<details data-tags="current website like existing"><summary>We like our current website.</summary><div class="answer"><p>Do not argue. Reframe around opportunities in events, menus, private dining, reservations and representing Crush online.</p><div class="cue">“That’s completely fair. I’m not suggesting Crush itself needs reinvented.”</div></div></details>
+<details data-tags="price 7500 expensive cost"><summary>Why does a website cost $7,500?</summary><div class="answer"><p>Growth is not only redesigned pages. It includes the connected system behind regularly changing content. If they do not need that, Foundation exists.</p></div></details>
+<details data-tags="cheaper discount budget money"><summary>Can you do it cheaper?</summary><div class="answer"><div class="cue">“What number were you hoping to stay around?”</div><p>Reduce scope rather than quietly discounting the same deliverables.</p></div></details>
+<details data-tags="start website foundation"><summary>Can we just start with the website?</summary><div class="answer"><p>Yes. That is Foundation. Do not sound disappointed.</p></div></details>
+<details data-tags="dashboard later upgrade"><summary>Can we add the Dashboard later?</summary><div class="answer"><p>Yes. Scope it when required. Do not promise the future upgrade will always equal today’s package-price difference.</p></div></details>
+<details data-tags="maintain maintenance staff updates"><summary>Who maintains all this?</summary><div class="answer"><p>Staff changes restaurant information, not page design. Name, description, price, date and image—not fonts, spacing and layouts.</p></div></details>
+<details data-tags="someone updates existing person freelancer agency"><summary>We already have someone who updates our website.</summary><div class="answer"><p>Do not threaten the relationship. The system can reduce how often technical help is required for routine content.</p></div></details>
+<details data-tags="wordpress squarespace wix cms platform"><summary>What about our existing platform?</summary><div class="answer"><p>Do not turn it into a platform argument. Production platform decisions should follow Crush’s needs.</p></div></details>
+<details data-tags="opentable reservation"><summary>What happens to OpenTable?</summary><div class="answer"><div class="cue">“It stays.”</div><p>Improve the journey to the reservation rather than replacing a working reservation service.</p></div></details>
+<details data-tags="facebook events social"><summary>We already use Facebook for events.</summary><div class="answer"><p>Keep using it. Social distributes information; Crush’s own site should still know what is happening at Crush.</p></div></details>
+<details data-tags="photography photos existing"><summary>We already have great photography.</summary><div class="answer"><div class="cue">“Good. I don’t want to sell you photography you don’t need.”</div><p>Ask for the highest-resolution originals reasonably available and usage rights.</p></div></details>
+<details data-tags="ai artificial intelligence chatgpt codex"><summary>How much of this did you make with AI?</summary><div class="answer"><p>Be transparent. AI is part of the production workflow for development assistance, iteration and testing.</p><div class="cue">“It didn’t decide what was wrong with Crush’s customer journey, what information mattered, or which output was actually good. I’m responsible for the work you’re looking at.”</div></div></details>
+<details data-tags="ai ourselves use tool"><summary>Couldn’t we just use AI ourselves?</summary><div class="answer"><p>They can use the same tools. The practical question is whether someone wants to direct, evaluate, implement, test, repair and maintain the result.</p></div></details>
+<details data-tags="without asking unsolicited why build"><summary>Why did you build this without asking us?</summary><div class="answer"><div class="cue">“I didn’t think an email saying ‘I think I could improve your website’ was particularly valuable.”</div><p>There is no obligation attached to the speculative work. You took the risk of building the concept.</p></div></details>
+<details data-tags="decline no buy"><summary>What if we don’t buy it?</summary><div class="answer"><p>Nothing is owed. The concept remains your speculative work unless an agreement says otherwise.</p></div></details>
+<details data-tags="use already built files source copy"><summary>Can we just use what you’ve already built?</summary><div class="answer"><p>The current project is a working concept, not the production handoff. Production includes real accounts, content, integrations, backend work where scoped, approvals, QA and launch.</p></div></details>
+<details data-tags="most done already complete"><summary>Isn’t most of it already done?</summary><div class="answer"><p>Much of the design thinking is done, which reduces uncertainty. A concept you control and a production system a business depends on are different deliverables.</p></div></details>
+<details data-tags="logo current branding don't want"><summary>We don’t want to change the logo.</summary><div class="answer"><div class="cue">“Then we don’t.”</div><p>The website does not depend on adopting a new identity.</p></div></details>
+<details data-tags="design dislike hate part"><summary>I don’t like this part.</summary><div class="answer"><div class="cue">“What about it isn’t working for you?”</div><p>Understand the objection before defending or changing anything.</p></div></details>
+<details data-tags="timeline how long launch"><summary>How long would this take?</summary><div class="answer"><p>Confirm scope first. Then provide the production schedule. Current estimates: Foundation 4–6 weeks, Growth 6–8 weeks, Signature 8–12 weeks after kickoff/materials.</p></div></details>
+<details data-tags="need from us materials access"><summary>What do you need from us?</summary><div class="answer"><p>A point person, necessary account access, original photography where possible, current factual menu/wine/business information, and consolidated feedback at defined approval points.</p></div></details>
+<details data-tags="ownership own files code rights"><summary>Who owns it?</summary><div class="answer"><p>Do not improvise legal promises. The agreement defines what transfers at final payment and what remains licensed, third-party or reusable/pre-existing.</p></div></details>
+<details data-tags="hosting netlify domain account"><summary>What about hosting?</summary><div class="answer"><p>Use a client-owned production account wherever practical. Crush pays third-party service costs; you configure and deploy as scoped.</p></div></details>
+<details data-tags="think about follow up"><summary>Let me think about it.</summary><div class="answer"><div class="cue">“Of course. Is there anything you’re unsure about that I could answer before you do?”</div><p>If not, ask permission for a reasonable follow-up.</p></div></details>
+<details data-tags="no decline reject"><summary>No.</summary><div class="answer"><p>Accept it professionally. The concept still remains useful portfolio/case-study and hospitality-system work.</p><div class="cue">“No problem. I appreciate you taking the time to look at it.”</div></div></details>
+</div>
+</section>
+
+<section class="panel" id="terms" role="tabpanel" aria-labelledby="tab-terms" hidden>
+<div class="section-intro"><h2>Commercial terms</h2><p>Quick answers for “what happens next?” The agreement carries the detailed legal language.</p></div>
+<div class="card"><div class="body">
+<div class="term"><h3>Estimated timelines</h3><p>Foundation 4–6 weeks · Growth 6–8 weeks · Signature 8–12 weeks, after kickoff and required materials.</p></div>
+<div class="term"><h3>Payment</h3><p>Foundation/Growth: 50% kickoff, 50% before launch. Signature: 50% kickoff, 25% functional approval, 25% before launch.</p></div>
+<div class="term"><h3>Approvals</h3><p>Direction approval → functional/content review → pre-launch approval. One consolidated client revision round at each stage.</p></div>
+<div class="term"><h3>Ownership</h3><p>Before purchase, concept remains Adam’s work. After final payment, final client-specific deliverables transfer as defined in the agreement; third-party and reusable/pre-existing components remain subject to their licenses/terms.</p></div>
+<div class="term"><h3>Hosting</h3><p>Client-owned production account where practical. Client pays hosting and other third-party service costs.</p></div>
+<div class="term"><h3>Post-launch</h3><p>30-day stabilization period for bugs/implementation defects in agreed scope. Ongoing changes/support are separate.</p></div>
+<div class="term"><h3>Client content</h3><p>Crush supplies/approves factual menu, wine, hours, policy, event and rights information before launch.</p></div>
+<div class="term"><h3>Photography</h3><p>Use existing professional assets where suitable. New photography is separate scope unless specifically included.</p></div>
+<div class="term"><h3>Cancellation</h3><p>Initial deposit becomes non-refundable once production begins. Completed work/payment and transfer obligations follow the agreement.</p></div>
+<div class="term"><h3>Client delays</h3><p>Schedule pauses when required materials/feedback are delayed. Around 30 days of inactivity can move the project out of active production.</p></div>
+<div class="term"><h3>Signature clarification</h3><p>The Dashboard shown is a working front-end concept. Signature means building the agreed production staff-management system based on that direction—not turning on a secretly completed backend.</p></div>
+</div></div>
+</section>
+
+<section class="panel" id="rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+<div class="section-intro"><h2>Keep your footing</h2><p>The rules to glance at if the conversation gets uncomfortable.</p></div>
+<div class="rules">
+<div class="rule"><strong>Listen first.</strong> Don’t answer an objection you haven’t understood.</div>
+<div class="rule"><strong>Do not argue</strong> with the customer’s experience or preferences.</div>
+<div class="rule"><strong>Never reduce price</strong> without reducing scope.</div>
+<div class="rule"><strong>Don’t negotiate against yourself.</strong> A reaction to a number is not automatically an objection.</div>
+<div class="rule"><strong>Do not apologize for AI.</strong> Be transparent and own the result.</div>
+<div class="rule"><strong>Don’t promise undefined functionality.</strong> Demo direction and production scope are different.</div>
+<div class="rule"><strong>Don’t improvise legal terms.</strong> Ownership, hosting and support belong in the agreement.</div>
+<div class="rule"><strong>A request to think is not a rejection.</strong> Ask one useful question, then follow up.</div>
+<div class="rule"><strong>A no is allowed.</strong> The project still has value.</div>
+</div>
+</section>
+</main>
+<div class="quickbar" aria-label="Quick actions"><button class="control primary" id="nextTab">Next section</button><button class="control" id="collapse">Close answers</button><button class="control" id="top">Top</button></div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
+function activate(id,updateHash=true){tabs.forEach(t=>{const active=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',active);});panels.forEach(p=>p.hidden=p.id!==id);if(updateHash)history.replaceState(null,'','#'+id);window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'instant'});}
+tabs.forEach(t=>t.addEventListener('click',()=>activate(t.getAttribute('aria-controls'))));
+const initial=location.hash.slice(1);if(panels.some(p=>p.id===initial))activate(initial,false);
+document.getElementById('nextTab').addEventListener('click',()=>{const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');tabs[(i+1)%tabs.length].click();});
+document.getElementById('collapse').addEventListener('click',()=>document.querySelectorAll('details[open]').forEach(d=>d.open=false));
+document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const search=document.getElementById('qsearch'), qs=[...document.querySelectorAll('#question-list details')], count=document.getElementById('qcount');
+function filterQ(){const q=search.value.trim().toLowerCase();let n=0;qs.forEach(d=>{const hay=(d.textContent+' '+(d.dataset.tags||'')).toLowerCase();const show=!q||hay.includes(q);d.hidden=!show;if(show)n++;});count.textContent=q?`${n}/${qs.length}`:'';}
+search.addEventListener('input',filterQ);
+</script>
+</body>
+</html>

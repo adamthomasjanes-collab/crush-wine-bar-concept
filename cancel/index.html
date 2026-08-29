@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow,noarchive" name="robots"/>
+<title>Cancel reservation | Crush Wine Bar</title>
+<link href="../assets/crush-favicon.png" rel="icon" type="image/png"/>
+<style>
+    :root{--ink:#21191a;--wine:#351018;--wine2:#4a1721;--cream:#f4efe7;--paper:#fffaf3;--gold:#d5b16d;--muted:#756b66;--line:#ded4c7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;display:grid;place-items:center;padding:28px}
+    main{width:min(680px,100%);background:var(--paper);border-top:6px solid var(--wine2);box-shadow:0 18px 60px rgba(48,25,25,.12);padding:clamp(34px,7vw,58px)}
+    .eyebrow{margin:0 0 18px;color:#7b552e;font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+    h1{margin:0 0 18px;font-family:Georgia,serif;font-size:clamp(38px,7vw,58px);font-weight:400;line-height:1.03;letter-spacing:-.025em}
+    p{font-family:Georgia,serif;font-size:18px;line-height:1.65;margin:0 0 22px}
+    .summary{margin:26px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:14px/1.6 Arial,sans-serif;color:var(--muted)}
+    button,a.button{appearance:none;border:0;background:var(--wine2);color:#fff;text-decoration:none;padding:15px 20px;font:700 11px/1 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;display:inline-block}
+    button:hover,a.button:hover{background:#5b1f2b}
+    button:disabled{opacity:.55;cursor:wait}
+    .status{margin-top:24px;font:14px/1.65 Arial,sans-serif;color:var(--muted)}
+    .status.success{color:#315b3c}.status.error{color:#8c3030}
+    .fine{margin-top:30px;font:12px/1.6 Arial,sans-serif;color:#817771}
+    .back{display:inline-block;margin:0 0 24px;color:var(--wine2);font:700 11px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+    .back:hover{text-decoration:underline}
+    .return{margin-left:10px;background:transparent!important;color:var(--wine2)!important;border:1px solid var(--wine2)!important}
+    iframe{display:none}
+    .skip-link{position:fixed;top:12px;left:12px;z-index:10;padding:12px 14px;background:var(--paper);color:var(--wine2);font:700 11px/1 Arial,sans-serif;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transform:translateY(-160%)}
+    .skip-link:focus{transform:translateY(0);outline:3px solid var(--gold);outline-offset:3px}
+    :where(a,button):focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  </style>
+<link href="../assets/css/accessibility.css" rel="stylesheet"/><style id="cancel-a11y">.eyebrow{color:#6f4b22;font-size:.75rem}.muted,.note{color:#5f5c5a!important}button,.button{min-height:44px}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to cancellation details</a>
+<main id="main-content" tabindex="-1">
+<a class="back" href="../" id="backToCrush">← Back to Crush</a>
+<p class="eyebrow"><a href="../" id="brandHome" style="color:inherit;text-decoration:none">Crush Wine Bar</a></p>
+<h1>Cancel your reservation?</h1>
+<p>If your plans changed, you can cancel the reservation tied to this confirmation link.</p>
+<div class="summary">Cancelling will update the reservation record, remove the dining-room calendar event, and notify Crush.</div>
+<button id="cancelButton" type="button">Cancel reservation</button>
+<a class="button return" href="../" id="returnToCrush">Return to Crush</a>
+<p aria-live="polite" class="status" id="status" role="status"></p>
+<p class="fine">This is a working portfolio concept reservation system.</p>
+</main>
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxqyo2NiOVpqsyq77UZ1AWe6i2LHqUUB0AcJyvX1x1cexp1H9ZGreytHnBsGzk9uXCC/exec';
+const params=new URLSearchParams(location.search);
+const cancelToken=params.get('token')||'';
+const resultOk=params.get('ok');
+const resultMessage=params.get('message')||'';
+const button=document.getElementById('cancelButton');
+const statusEl=document.getElementById('status');
+const homeUrl=new URL('../',location.href);
+homeUrl.search=''; homeUrl.hash='';
+['backToCrush','brandHome','returnToCrush'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=homeUrl.href;});
+
+function showSuccess(message){
+  button.disabled=true;
+  button.textContent='Reservation cancelled';
+  statusEl.textContent=message||'Your reservation has been cancelled and your table has been released.';
+  statusEl.className='status success';
+}
+function showError(message){
+  button.disabled=false;
+  button.textContent='Try cancellation again';
+  statusEl.textContent=message||'We could not cancel this reservation. Please try again or contact Crush.';
+  statusEl.className='status error';
+}
+
+// Apps Script returns to this same Crush page with an explicit result.
+if(resultOk==='1'){
+  showSuccess(resultMessage);
+}else if(resultOk==='0'){
+  showError(resultMessage);
+}else if(!cancelToken){
+  button.disabled=true;
+  statusEl.textContent='This cancellation link is incomplete. Please use the link from your confirmation email.';
+  statusEl.className='status error';
+}
+
+button.addEventListener('click',()=>{
+  if(!cancelToken)return;
+  button.disabled=true;
+  button.textContent='Cancelling…';
+  statusEl.textContent='Updating your reservation…';
+  statusEl.className='status';
+
+  const form=document.createElement('form');
+  form.method='POST';
+  form.action=ENDPOINT;
+  form.style.display='none';
+  const fields={
+    action:'cancel',
+    cancelToken,
+    callbackUrl:`${location.origin}${location.pathname}`
+  };
+  Object.entries(fields).forEach(([name,value])=>{
+    const input=document.createElement('input');
+    input.type='hidden'; input.name=name; input.value=value; form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+});
+</script>
+</body>
+</html>

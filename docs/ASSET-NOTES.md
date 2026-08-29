@@ -1,0 +1,9 @@
+# Asset notes
+
+Crush Wine Bar brand and business materials in this self-directed portfolio concept are included with permission for portfolio presentation.
+
+The Case Study's current-site screenshots are retained as limited reference material for design analysis. They are presented as evidence of the context the concept responds to, not as project-created imagery.
+
+Project-created concept assets are used where the concept needs illustrative material that is not business photography or original event artwork. The Alex Parker live-music graphic is one such concept asset.
+
+This repository is not the live Crush Wine Bar production website.

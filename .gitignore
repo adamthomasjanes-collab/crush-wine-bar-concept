@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Playwright generated output
+qa/test-results/
+qa/playwright-report/
+qa/.cache/
+
+# Generic test/coverage output
+coverage/
+.nyc_output/
+
+# Local implementation / integration source not intended for public GitHub
+google-apps-script/
+
+# Temporary/generated working files
+_review/
+_local/
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp
+*.log
+
+# Adobe / design working locks
+*.idlk
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Package manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Optional local archives / backup copies
+*.zip
+*.7z
+*.rar
+*.bak
+*.old
+*~
