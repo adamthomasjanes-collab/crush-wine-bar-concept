@@ -130,6 +130,7 @@ header?.querySelector(".desktop-nav")?.addEventListener("pointermove",()=>{
 
 const sectionTargets=[
   {link:null,section:document.querySelector("#top"),label:"Explore Crush"},
+  {link:null,section:document.querySelector("#first-pour"),label:"The first pour"},
   ...sectionLinks.map(link=>({link,section:document.querySelector(link.getAttribute("href")),label:link.textContent.trim()}))
 ].filter(item=>item.section);
 const setCurrentSection=target=>{
@@ -145,10 +146,12 @@ if(sectionTargets.length){
     const marker=window.scrollY+(header?.offsetHeight||0)+Math.min(window.innerHeight*.22,180);
     let active=sectionTargets[0];
     sectionTargets.forEach(item=>{
-      if(item.section.offsetTop<=marker) active=item;
+      if(!item.section.hidden && item.section.offsetTop<=marker) active=item;
     });
     setCurrentSection(active);
   };
+  const pour=document.getElementById("first-pour");
+  if(pour) new ResizeObserver(syncCurrentSection).observe(pour);
   syncCurrentSection();
   window.addEventListener("scroll",syncCurrentSection,{passive:true});
   window.addEventListener("resize",syncCurrentSection);

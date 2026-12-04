@@ -4,7 +4,7 @@ Crush Wine Bar brand and business materials in this self-directed portfolio conc
 
 The Case Study's current-site screenshots are retained as limited reference material for design analysis. They are presented as evidence of the context the concept responds to, not as project-created imagery.
 
-Project-created concept assets are used where the concept needs illustrative material that is not business photography or original event artwork. The Alex Parker live-music graphic is one such concept asset. The oysters and Albariño image in “The first pour” is an AI-generated concept photograph.
+Project-created concept assets are used where the concept needs illustrative material that is not business photography or original event artwork. The Alex Parker live-music graphic is one such concept asset. The former oysters and Albariño image was an AI-generated concept photograph. “The first pour” now uses the existing Crush bar photograph `assets/images/unnamed (18).webp`, showing shrimp, crostini, and red wine. The featured Six Stones Pinot Noir is a pairing suggestion. The wine in the photograph is unidentified.
 
 The Crispy Duck Wings image (`assets/images/crispy-duck-wings.jpg`) is an AI-generated editorial illustration based on the menu description of honey truffle balsamic and Asiago.
 

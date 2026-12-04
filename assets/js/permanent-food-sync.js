@@ -70,7 +70,16 @@ function syncDish(byId, categories) {
   dishStatus.hidden = state === 'available';
   dishStatus.textContent = !onMenu ? 'This dish is off the menu.' : item?.unavailable ? 'Currently unavailable' : '';
 }
+function wineOffered(key, wines) {
+  const saved = wines[key];
+  return saved?.status !== 'Hidden / unavailable' && (!saved?.title || saved.title.trim().toLowerCase() === key);
+}
 function syncPairings(byId, categories) {
+  const wines = readState(wineKey, {});
+  for (const pairing of document.querySelectorAll('.wine-pairing[data-wine-key]')) {
+    const dish = pairing.closest('article');
+    pairing.hidden = !!byId.get(dish.dataset.foodId)?.unavailable || !wineOffered(pairing.dataset.wineKey, wines);
+  }
   for (const {container, link, label} of winePairings) {
     const {foodId, category} = container.dataset;
     const item = byId.get(foodId);
@@ -78,10 +87,9 @@ function syncPairings(byId, categories) {
     link.textContent = item?.name && nameId(item.name) !== foodId ? item.name : label;
   }
   if (!firstPour) return;
-  const oysters = byId.get('oysters-3-on-the-half-shell');
-  const wine = readState(wineKey, {})['albariño, martin códax'];
-  firstPour.hidden = !offered(oysters, 'Small plates', categories) || wine?.status === 'Hidden / unavailable';
-  if (price) price.textContent = oysters ? (oysters.price || 'Ask for price') : defaultPrice;
+  const dish = byId.get(firstPour.dataset.foodId);
+  firstPour.hidden = !offered(dish, firstPour.dataset.category, categories) || !wineOffered(firstPour.dataset.wineKey, wines);
+  if (price) price.textContent = dish ? (dish.price || 'Ask for price') : defaultPrice;
 }
 function apply(){
  const records = readState(KEY, []);
@@ -91,7 +99,6 @@ function apply(){
  if(changed){ try { localStorage.setItem(KEY,JSON.stringify(items)); } catch {} }
  const byId = new Map(items.map(item => [recordId(item), item]));
  const categories = new Set(items.map(item => item.category));
- syncPairings(byId, categories);
  syncDish(byId, categories);
  for (const section of sections) {
    const {category, mount, baseline} = section;
@@ -108,13 +115,15 @@ function apply(){
      const href = source?.querySelector('h2 a')?.getAttribute('href');
      const name = esc(item.name);
      const title = href ? `<a href="${href}">${name}</a>` : name;
+     const pairing = source?.querySelector('.wine-pairing')?.outerHTML || '';
      const identity = source ? ` id="${source.id}" data-food-id="${source.dataset.foodId}"` : '';
-     return `<article${identity} class="${item.unavailable?'menu-item-unavailable':''}"><div><h2>${title}</h2>${item.description?`<p>${esc(item.description)}</p>`:''}${item.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}</div><strong>${esc(item.price)}</strong></article>`;
+     return `<article${identity} class="${item.unavailable?'menu-item-unavailable':''}"><div><h2>${title}</h2>${item.description?`<p>${esc(item.description)}</p>`:''}${item.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}${pairing}</div><strong>${esc(item.price)}</strong></article>`;
    }).join('');
  }
+ syncPairings(byId, categories);
 }
 apply();
-window.addEventListener('storage',e=>{if(!e.key || e.key===KEY || (firstPour && e.key===wineKey))apply()});
+window.addEventListener('storage',e=>{if(!e.key || e.key===KEY || e.key===wineKey)apply()});
 window.addEventListener('focus',apply);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)apply()});
 })();
