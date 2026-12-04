@@ -74,7 +74,7 @@ function renderBusinessModules(){
       link.dataset.trackLocation="announcement";
       section.append(link);
     }
-    document.querySelector(".positioning")?.before(section);
+    document.getElementById("first-pour")?.before(section);
   }
 
   const proof=config.socialProof;

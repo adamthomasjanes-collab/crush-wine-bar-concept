@@ -2778,4 +2778,71 @@ a[aria-current="page"] > .menu-index__number {
 .booking-preview-note a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
 
 /* The page already reserves space for its sticky header via scroll-padding. */
-#booking:target, #gathering-inquiry:target { scroll-margin-top: 0; }
+#booking:target, #gathering-inquiry:target, #first-pour:target { scroll-margin-top: 0; }
+
+/* Homepage pairing feature */
+.first-pour {
+  padding: clamp(3rem, 6vw, 6rem) 6vw;
+  background: var(--cabernet);
+  color: var(--paper);
+}
+.first-pour__inner {
+  max-width: 1220px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: "photo title" "photo details";
+  align-content: center;
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+.first-pour h2 {
+  grid-area: title;
+  align-self: end;
+  margin: 0;
+  font-size: clamp(3rem, 5.3vw, 5rem);
+  line-height: 1.05;
+}
+.first-pour h2 em { color: #e5c58c; }
+.first-pour__photo {
+  grid-area: photo;
+  align-self: center;
+  width: 100%;
+  height: auto;
+}
+.first-pour__details { grid-area: details; }
+.first-pour__details p { max-width: 40ch; margin: 1.25rem 0; }
+.first-pour__details a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  padding-block: .9rem;
+  border-top: 1px solid #805c61;
+  text-decoration: none;
+}
+.first-pour__details a:last-child { border-bottom: 1px solid #805c61; }
+.first-pour__details strong {
+  display: block;
+  font: 500 clamp(1.5rem, 2.2vw, 2rem)/1.15 var(--serif);
+}
+.first-pour__details small {
+  display: block;
+  margin-top: .25rem;
+  color: #e9d8ca;
+  font-size: max(.875rem, 14px);
+  line-height: 1.45;
+}
+.first-pour__arrow { color: #e5c58c; font-size: 1.4rem; }
+.first-pour__details a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+@media (max-width: 760px) {
+  .first-pour { padding-block: 2.25rem 2.75rem; }
+  .first-pour__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "photo" "details";
+  }
+  .first-pour h2 { margin-bottom: 1rem; }
+}

@@ -964,3 +964,6 @@ a[aria-current="location"] > .menu-index__number,
 a[aria-current="page"] > .menu-index__number {
   color:#e2c58e !important;
 }
+
+/* Shared item links clear the sticky category picker as well as the site header. */
+.menu-items article[id] { scroll-margin-top: 3rem; }
