@@ -2,9 +2,18 @@
 const KEY='crushDemoPermanentFoodV1';
 const sectionMap={'Small plates':'small-plates','Sushi rolls':'sushi-rolls','Steaks & chops':'steaks-chops','Entrées':'entrees','Pizza & pasta':'pizza-pasta','Desserts':'desserts'};
 const esc=s=>{const d=document.createElement('div');d.textContent=s??'';return d.innerHTML};
-const linkedItems = [...document.querySelectorAll('.menu-items article[id][data-food-id]')];
-const anchorsByRecord = new Map(linkedItems.map(item => [item.dataset.foodId, item.id]));
-const anchorsByName = new Map(linkedItems.map(item => [item.querySelector('h2').textContent, item.id]));
+const sections = Object.entries(sectionMap).flatMap(([category, id]) => {
+  const mount = document.querySelector(`#${id} .menu-items`);
+  if (!mount || !document.body.classList.contains('food-page')) return [];
+  return [{category, mount, baseline: [...mount.children], managed: false}];
+});
+const anchorsByRecord = new Map(
+  [...document.querySelectorAll('.menu-items article[id][data-food-id]')].map(item => [item.dataset.foodId, item.id])
+);
+const winePairings = [...document.querySelectorAll('.wine-pairing[data-food-id]')].map(container => {
+  const link = container.matches('a') ? container : container.querySelector('a');
+  return {container, link, label: link.textContent};
+});
 const style=document.createElement('style');
 style.textContent='.menu-item-unavailable{opacity:.62}.availability-badge{display:inline-block;margin-top:7px;padding:4px 7px;border:1px solid #7a2535;color:#7a2535;font:700 10px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}';
 if(document.body.classList.contains('food-page')) document.head.append(style);
@@ -20,15 +29,28 @@ function readState(key, fallback) {
 function published(item) {
   return !item.removed && !item.hidden && item.status !== 'Draft';
 }
-function syncPairing(items) {
+// Older saved dishes may have only a name. Match the dashboard’s original foodSlug.
+function nameId(name) {
+  return String(name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function recordId(item) {
+  return item.id || nameId(item.name);
+}
+function offered(item, category, categories) {
+  if (!item) return !categories.has(category);
+  return published(item) && !item.unavailable && Object.hasOwn(sectionMap, item.category);
+}
+function syncPairings(byId, categories) {
+  for (const {container, link, label} of winePairings) {
+    const {foodId, category} = container.dataset;
+    const item = byId.get(foodId);
+    container.hidden = !offered(item, category, categories);
+    link.textContent = item?.name && nameId(item.name) !== foodId ? item.name : label;
+  }
   if (!firstPour) return;
-  const oysters = items.find(item => item.id === 'oysters-3-on-the-half-shell' ||
-    (!item.id && item.name === 'Oysters (3) On the Half Shell'));
-  const servesOysters = oysters
-    ? published(oysters) && !oysters.unavailable && Object.hasOwn(sectionMap, oysters.category)
-    : !items.some(item => item.category === 'Small plates');
+  const oysters = byId.get('oysters-3-on-the-half-shell');
   const wine = readState(wineKey, {})['albariño, martin códax'];
-  firstPour.hidden = !servesOysters || wine?.status === 'Hidden / unavailable';
+  firstPour.hidden = !offered(oysters, 'Small plates', categories) || wine?.status === 'Hidden / unavailable';
   if (price) price.textContent = oysters ? (oysters.price || 'Ask for price') : defaultPrice;
 }
 function apply(){
@@ -37,20 +59,24 @@ function apply(){
  let changed=false,now=new Date();
  items.forEach(r=>{if(r.unavailable&&r.unavailableUntil&&new Date(r.unavailableUntil)<=now){r.unavailable=false;r.unavailableUntil=null;r.unavailableLabel=null;changed=true}});
  if(changed){ try { localStorage.setItem(KEY,JSON.stringify(items)); } catch {} }
- syncPairing(items);
- if(firstPour) return;
- Object.entries(sectionMap).forEach(([cat,id])=>{
-   const mount=document.querySelector(`#${id} .menu-items`);if(!mount)return;
-   const categoryItems=items.filter(x=>x.category===cat);
-   // The public menu includes an approved static baseline. Do not erase it
-   // until this category has been explicitly managed in the dashboard.
-   if(!categoryItems.length)return;
-   const visible=categoryItems.filter(published);
-   mount.innerHTML=visible.map(x=>{
-     const anchor = x.id ? anchorsByRecord.get(x.id) : anchorsByName.get(x.name);
-     return `<article${anchor ? ` id="${anchor}"` : ''} class="${x.unavailable?'menu-item-unavailable':''}"><div><h2>${esc(x.name)}</h2>${x.description?`<p>${esc(x.description)}</p>`:''}${x.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}</div><strong>${esc(x.price)}</strong></article>`;
+ const byId = new Map(items.map(item => [recordId(item), item]));
+ const categories = new Set(items.map(item => item.category));
+ syncPairings(byId, categories);
+ for (const section of sections) {
+   const {category, mount, baseline} = section;
+   if (!categories.has(category)) {
+     // An untouched category keeps its static dishes, except linked ones moved elsewhere.
+     const remaining = baseline.filter(node => !byId.has(node.dataset.foodId));
+     if (section.managed || remaining.length !== baseline.length) mount.replaceChildren(...remaining);
+     section.managed = remaining.length !== baseline.length;
+     continue;
+   }
+   section.managed = true;
+   mount.innerHTML = items.filter(item => item.category === category && published(item)).map(item => {
+     const anchor = anchorsByRecord.get(recordId(item));
+     return `<article${anchor ? ` id="${anchor}"` : ''} class="${item.unavailable?'menu-item-unavailable':''}"><div><h2>${esc(item.name)}</h2>${item.description?`<p>${esc(item.description)}</p>`:''}${item.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}</div><strong>${esc(item.price)}</strong></article>`;
    }).join('');
- });
+ }
 }
 apply();
 window.addEventListener('storage',e=>{if(!e.key || e.key===KEY || (firstPour && e.key===wineKey))apply()});

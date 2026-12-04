@@ -967,3 +967,38 @@ a[aria-current="page"] > .menu-index__number {
 
 /* Shared item links clear the sticky category picker as well as the site header. */
 .menu-items article[id] { scroll-margin-top: 3rem; }
+
+/* Pairing notes sit beneath the wine's tasting notes and serving information. */
+.wine-items .wine-pour-prices {
+  display: block;
+  margin-top: .6rem;
+  color: var(--ink);
+  font-size: max(.9375rem, 14px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.wine-pairing {
+  margin-top: 1rem;
+  border-left: 2px solid #aa8053;
+  padding-left: 1rem;
+}
+.wine-pairing__label {
+  display: block;
+  color: var(--burgundy);
+  font-size: max(.875rem, 14px);
+  font-weight: 600;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.wine-pairing a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--burgundy);
+  font: 500 1.35rem/1.15 var(--serif);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.wine-items .wine-pairing p { margin: 0; }
+.wine-items :is([data-wine-changed], .is-unavailable) :is(.wine-pour-prices, .wine-pairing) { display: none; }
