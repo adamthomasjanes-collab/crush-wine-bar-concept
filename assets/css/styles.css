@@ -2780,6 +2780,42 @@ a[aria-current="page"] > .menu-index__number {
 /* The page already reserves space for its sticky header via scroll-padding. */
 #booking:target, #gathering-inquiry:target, #first-pour:target { scroll-margin-top: 0; }
 
+/* Keep the opening invitation within the patio photo at larger widths. */
+@media (min-width: 801px) {
+  .restaurant-page .hero-intro {
+    display: grid;
+    grid-template: "cover" auto / minmax(0, 1fr);
+    min-height: 0;
+    padding: 0;
+  }
+  .hero-intro .hero-patio-moment {
+    grid-area: cover;
+    height: clamp(26rem, 59svh, 38rem);
+    min-height: 100%;
+  }
+  .hero-intro .hero-invitation-card {
+    grid-area: cover;
+    position: relative;
+    inset: auto;
+    align-self: end;
+    justify-self: end;
+    width: clamp(22rem, 34vw, 30rem);
+    margin: 2rem 6vw;
+  }
+}
+
+.home-food-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  padding: clamp(2rem, 4vw, 3.5rem) 6vw;
+  background: var(--ivory);
+}
+.home-food-menu h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 3.5rem); }
+.home-food-menu a { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; color: var(--burgundy); }
+
 /* Homepage pairing feature */
 .first-pour {
   padding: clamp(3rem, 6vw, 6rem) 6vw;
