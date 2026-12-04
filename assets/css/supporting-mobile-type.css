@@ -1,0 +1,37 @@
+/* This sheet is linked only on supporting pages at widths up to 860px. */
+.dashboard-page {
+  --label-size: max(14px, .875rem);
+}
+
+.dashboard-page h1 { font-size: clamp(2.45rem, 4.3vw, 4rem); }
+
+.dashboard-page :is(
+  .site-link, .proposal-return, .mobile-nav-toggle, .nav-group-label, .nav-count, .side-note,
+  .eyebrow, .metric span, .meta, .tag, .pill, .record-sub, .publish-note, .preview-card span,
+  .simple-table th, .record-table th, .usage span, .media-card-body > p, .media-meta,
+  .settings-usage strong, .settings-usage span, .setting-toggle p, .content-actions > span,
+  .usage-note, .placement-overview span, .system-strip strong, .health-list span, .activity-list time,
+  .performer-library-head span, .drawer-draft-status, .operations-summary span, .inquiry-meta span,
+  .slot-current-detail, .slot-timing summary, .event-inline-note, .hours-card-kicker,
+  .field label, .record-search label, .food-record-search label, .today-hours-editor label,
+  .availability-editor label, .availability-note, .wine-unavailable-note
+) { font-size: var(--label-size); }
+
+.dashboard-page .notice-title-row { flex-wrap: wrap; }
+.dashboard-page small { font-size: max(var(--label-size), .8333em); }
+
+.case-study-page .case-hero h1 { font-size: clamp(3.4rem, 7.2vw, 5rem); }
+.case-study-page :is(
+  .presentation-nav a, .presentation-nav a span, .pm-nav__page span, .pm-nav__section span,
+  .pm-nav__section strong, .pm-nav__links a span, .pm-nav__group-title, .eyebrow, .button,
+  .case-system-proof__number, .research-evidence figcaption, .logo-comparison figcaption,
+  .logo-exploration a, .skip-link
+) { font-size: max(14px, .875rem) !important; }
+
+.presenter-page .title { font-size: clamp(2.05rem, 8.5vw, 3.45rem); }
+.presenter-page :is(.eyebrow, .route-chip, .tab, .num, .dot, .badge, .search-count, .control) {
+  font-size: max(14px, .875rem);
+}
+
+.cancel-page h1 { font-size: clamp(2.55rem, 7.4vw, 3.85rem); }
+.cancel-page :is(.back, .eyebrow, .button, button, .fine, .skip-link) { font-size: max(14px, .875rem); }

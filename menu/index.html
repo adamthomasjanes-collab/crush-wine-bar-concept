@@ -8,16 +8,20 @@
 <meta content="Explore the Crush Wine Bar menu: small plates, Kitchenbar sushi, steaks, pasta, and desserts in Sandusky, Ohio." name="description"/>
 <title>Menu | Crush Wine Bar, Sandusky, Ohio</title>
 <link href="https://crush-wine-bar-preview.netlify.app/menu/" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="Menu | Crush Wine Bar" property="og:title"/>
-<meta content="Small plates, Kitchenbar sushi, steaks, pasta, and desserts in Sandusky, Ohio." property="og:description"/>
-<meta content="https://crush-wine-bar-preview.netlify.app/menu/" property="og:url"/>
-<meta content="summary" name="twitter:card"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Crush Wine Bar"/>
+<meta property="og:title" content="Food Menu | Crush Wine Bar"/>
+<meta property="og:description" content="Kitchenbar sushi, small plates, steaks, and pasta in downtown Sandusky."/>
+<meta property="og:url" content="https://crush-wine-bar-preview.netlify.app/menu/"/>
+<meta property="og:image" content="https://crush-wine-bar-preview.netlify.app/assets/images/crush-food-spread.webp"/>
+<meta property="og:image:alt" content="A spread of dishes from the Crush kitchen"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link href="../assets/crush-favicon.png?v=2" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../assets/crush-favicon.webp?v=2" rel="icon" type="image/webp"/>
 <link href="../assets/css/menu.css" rel="stylesheet"/>
 <link href="../assets/css/accessibility.css" rel="stylesheet"/>
 <link href="../assets/css/studio-signature.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/mobile-type.css" media="screen and (max-width: 860px)">
 </head>
 <body class="food-page">
 <a class="skip-link" href="#main-content">Skip to menu content</a>
@@ -35,7 +39,7 @@
 <div aria-label="Primary actions" class="crush-nav__actions nav-actions">
 <a class="nav-phone" href="tel:+14195029463">419-502-9463</a>
 <a class="nav-menu" href="../menu/">Full menu</a>
-<a class="nav-reserve" href="../#visit">Reserve a table</a>
+<a class="nav-reserve" href="../#booking">Reserve a table</a>
 </div>
 <div aria-live="polite" class="crush-nav__current"><span>Current page</span><strong>Food menu</strong></div>
 <button aria-controls="mobileNav" aria-expanded="false" aria-label="Open Crush navigation" class="crush-nav__toggle" id="menuButton" type="button"></button>
@@ -50,7 +54,7 @@
 <a href="../#story"><span>06</span>Our story</a>
 <a href="../#visit"><span>07</span>Visit</a>
 <a href="../menu/"><span>08</span>View the full menu</a>
-<a class="crush-nav__panel-reserve" href="../#visit"><span>09</span>Reserve a table</a>
+<a class="crush-nav__panel-reserve" href="../#booking"><span>09</span>Reserve a table</a>
 </nav>
 </div>
 </header>
@@ -58,37 +62,31 @@
 <section class="menu-intro">
 <div class="menu-intro__title">
 <p class="eyebrow">From the kitchen</p>
-<h1><span class="menu-intro__lead">A table for</span><br/><span class="menu-intro__accent">every kind of night.</span></h1>
+<h1>Food menu</h1>
 </div>
 <div class="menu-intro__copy">
-<p>Start with small plates or Kitchenbar sushi, stay for steaks, pasta, or dessert. Choose a little for the table—or make dinner of it.</p>
+<p>Start with oysters or a Kitchenbar sushi roll, or stay for steaks, pasta, and dessert.</p>
 <a aria-label="Open the Crush Wine Bar menu PDF in a new tab" class="menu-crosslink" href="../assets/crush-wine-bar-menu.pdf" rel="noopener" target="_blank" type="application/pdf">Download the menu PDF ↗</a>
 <a class="menu-crosslink" href="../drinks/">View the wine list →</a>
+<span data-special-menus-link hidden><a class="menu-crosslink" href="#special-menus">Special menus ↓</a></span>
+<span data-tonights-special-link hidden><a class="menu-crosslink" href="#tonights-special">Tonight’s special ↓</a></span>
 </div>
 </section>
 <nav aria-label="Browse food menu sections" class="menu-jump menu-jump--compact">
   <label class="menu-jump__select" for="foodCategorySelect">
-    <span>Menu category</span>
+    <span>Jump to a category</span>
     <select id="foodCategorySelect">
-      <option value="#special-menus">Special menus</option>
       <option value="#small-plates">Small plates</option>
       <option value="#sushi-rolls">Sushi rolls</option>
       <option value="#steaks-chops">Steaks &amp; chops</option>
       <option value="#entrees">Entrées</option>
       <option value="#pizza-pasta">Pizza &amp; pasta</option>
       <option value="#desserts">Desserts</option>
+      <option value="#special-menus" hidden disabled>Special menus</option>
     </select>
   </label>
-</nav><section class="tonights-special" id="tonights-special" hidden aria-labelledby="tonightsSpecialTitle"><div class="tonights-special__inner"><div><p class="eyebrow" id="tonights-special-eyebrow">Tonight at Crush</p><h2 id="tonightsSpecialTitle">Tonight’s special</h2><p class="tonights-special__scarcity" id="tonights-special-callout">While it lasts</p></div><div class="tonights-special__dish"><div><h3 id="tonights-special-name"></h3><p id="tonights-special-desc"></p></div><strong id="tonights-special-price"></strong></div></div></section><section aria-labelledby="specialMenusTitle" class="menu-specials" id="special-menus">
-<div class="menu-specials__heading"><p class="eyebrow">At Crush now</p><h2 id="specialMenusTitle">Special menus</h2><p>Wine dinners and limited menus live here while they are current. The same information can also appear on the homepage without being entered twice.</p></div>
-<div data-content-mount="special-menus"></div>
-</section>
+</nav>
 <section aria-label="Crush food menu" class="menu-list">
-<header class="menu-list__heading">
-<p class="eyebrow">The Crush menu</p>
-<h2>Order a little.<br/><em>Stay for dinner.</em></h2>
-<p>Built for sharing, lingering, and ordering one more thing for the table.</p>
-</header>
 <section class="menu-section" id="small-plates"><header class="menu-section__heading"><h2>Small plates</h2><p>To share, or keep close</p></header><div class="menu-items">
 <article><div><h2>Oysters (3) On the Half Shell</h2><p>Lemon, mignonette, cocktail</p></div><strong>$9</strong></article>
 <article><div><h2>Roasted Local Beets</h2><p>Feta, lemon vinaigrette, chives</p></div><strong>$7</strong></article>
@@ -153,8 +151,12 @@
 <p class="eyebrow">Make a night of it</p>
 <h2>Found something for the table?</h2>
 <p>Reserve your table, then leave room for the evening to unfold.</p>
-<a class="menu-crosslink" data-track="reserve_food_menu_click" data-track-location="food_menu_closing" href="../#visit">Reserve a table →</a>
+<a class="menu-crosslink" data-track="reserve_food_menu_click" data-track-location="food_menu_closing" href="../#booking">Reserve a table →</a>
 </aside>
+</section>
+<section class="tonights-special" id="tonights-special" hidden aria-labelledby="tonightsSpecialTitle"><div class="tonights-special__inner"><div><p class="eyebrow" id="tonights-special-eyebrow">Tonight at Crush</p><h2 id="tonightsSpecialTitle">Tonight’s special</h2><p class="tonights-special__scarcity" id="tonights-special-callout">While it lasts</p></div><div class="tonights-special__dish"><div><h3 id="tonights-special-name"></h3><p id="tonights-special-desc"></p></div><strong id="tonights-special-price"></strong></div></div></section><section aria-labelledby="specialMenusTitle" class="menu-specials" id="special-menus" hidden>
+<div class="menu-specials__heading"><p class="eyebrow">At Crush now</p><h2 id="specialMenusTitle">Special menus</h2></div>
+<div data-content-mount="special-menus"></div>
 </section>
 </main>
 <footer>

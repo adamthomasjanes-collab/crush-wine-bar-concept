@@ -10,7 +10,7 @@ window.CRUSH_CONTENT = {
       dek: 'Six courses. Six pairings.',
       dateLabel: 'Tuesday · April 28 · 6 PM',
       showFrom: '2026-01-01',
-      removeAfter: '2031-12-31',
+      removeAfter: '2026-04-28',
       price: '$125++ per guest',
       reservationNote: 'Reservations required',
       description: [
@@ -34,7 +34,7 @@ window.CRUSH_CONTENT = {
       title: 'Valentine’s at Crush',
       dek: 'Special features built for a night out—alongside the regular menu.',
       showFrom: '2026-01-01',
-      removeAfter: '2031-12-31',
+      removeAfter: '2026-02-14',
       items: [
         ['Wedge Salad','Butter crunch · blue cheese · bacon lardon · herbed buttermilk dressing'],
         ['Bahn Mi Futomaki','Seared ahi · pickled carrot & daikon · jalapeño · sriracha aioli'],

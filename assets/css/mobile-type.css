@@ -1,0 +1,127 @@
+/* Phone typography for the restaurant and its two menus. */
+:root {
+  --type-label: max(14px, .875rem);
+  --type-input: max(16px, 1rem);
+}
+
+/* Keep short labels legible without competing with the editorial headings. */
+body :is(.eyebrow, .crush-nav__current span, .crush-nav__current strong,
+  .crush-nav__panel a span, .crush-nav__panel-reserve, .crush-nav__dock a,
+  .section-action, .button, .text-link, .menu-category-title, .menu-crosslink,
+  .audience-band span, .booking-rules span, .visit-actions a, .booking-tab,
+  .booking-shell label, .booking-summary span, .footer-explore__label,
+  .footer-note > span, .concept-disclosure, .footer a, .footer .tcs-badge,
+  .event-time, .weekly-feature__copy a, .special-feature__meta, .menu-special__meta,
+  .event-menu li span, .event-menu li em, .menu-section__heading > p,
+  .menu-index__number, .menu-index__grid small, .menu-items article > strong,
+  .wine-meta, .wine-sweetness, .wine-sweetness__name, .lightbox-close, .lightbox-nav,
+  .text-button, .special-feature__meta span, .menu-special__meta span,
+  .home-tonights-special a, .availability-badge, .wine-demo-status) {
+  font-size: var(--type-label) !important;
+  line-height: 1.35;
+}
+.event-menu li::before { font-size: var(--type-label); }
+
+body :is(.crush-nav__current, .crush-nav__dock a, .menu-category-title, .eyebrow) {
+  letter-spacing: .055em;
+}
+body .crush-nav__dock {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+body .crush-nav__dock a { padding-inline: 3px; letter-spacing: .012em; white-space: normal; }
+body .crush-nav__dock b { font-size: 1em; }
+body .crush-nav__directions { background: #cda967; color: #2e1017; }
+body :is(.booking-shell input, .booking-shell select, .booking-shell textarea,
+  .menu-jump__select select) { font-size: var(--type-input) !important; }
+body:is(.food-page, .wine-page) footer { font-size: var(--type-label); }
+
+/* Keep the sign visible while allowing the card to grow with its copy. */
+@media (max-width: 800px) {
+  .restaurant-page .hero-intro {
+    display: grid;
+    grid-template: "photo" auto "invitation" auto / minmax(0, 1fr);
+    min-height: 0;
+    padding: 0 0 2rem;
+  }
+  .hero-intro .hero-patio-moment {
+    grid-area: photo;
+    height: clamp(13rem, 36svh, 24rem);
+    min-height: 0;
+  }
+  .hero-intro .hero-invitation-card {
+    grid-area: invitation;
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: -2.5rem 6vw 0;
+    padding: 1.25rem clamp(1.1rem, 5vw, 2rem);
+  }
+  .hero-intro .hero-invitation-card h1 {
+    font-size: clamp(2.65rem, 10.5vw, 3.25rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  body .menu-intro h1 {
+    font-size: clamp(3.6rem, 13.8vw, 4.5rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .food-page .menu-intro { padding-block: 2.25rem 1.25rem; }
+  .food-page .menu-intro__copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .food-page .menu-intro__copy p { flex-basis: 100%; }
+  .food-page .menu-intro__copy .menu-crosslink {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin: 0;
+    padding: .25rem 0;
+    border: 0;
+    text-transform: none;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    letter-spacing: .01em;
+  }
+  .food-page .menu-intro__copy .menu-crosslink:hover { background: transparent; color: var(--burgundy); }
+  .food-page .menu-list { padding-top: 1.5rem; }
+  .menu-items article h2 { font-size: 1.55rem; line-height: 1.14; }
+}
+
+/* The picker shares the menu's left and right edges. */
+:is(.food-page, .wine-page) .menu-jump--compact {
+  width: 100% !important;
+  margin: 0 !important;
+  background: var(--paper) !important;
+}
+:is(.food-page, .wine-page) .menu-jump__select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  width: 100% !important;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+:is(.food-page, .wine-page) .menu-jump__select > span {
+  position: static;
+  clip: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: .55rem .7rem;
+  overflow: visible;
+  white-space: normal;
+  font-size: var(--type-label);
+  line-height: 1.2;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+:is(.food-page, .wine-page) .menu-jump__select select {
+  padding-left: .7rem;
+  letter-spacing: normal;
+  text-transform: none;
+}

@@ -614,7 +614,8 @@ p{font-size:1.02rem;line-height:1.88}
 .gallery-image{display:block;width:100%;padding:0;margin:0 0 1rem;border:0;background:transparent;cursor:zoom-in;break-inside:avoid}
 .crush-gallery-grid .gallery-image img{margin:0}
 .gallery-image:focus-visible{outline:2px solid var(--burgundy);outline-offset:4px}
-.gallery-lightbox{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:4.5rem 5rem;background:rgba(16,10,11,.94)}
+/* Keep the open gallery above the sticky site header (10000) and action bar. */
+.gallery-lightbox{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;padding:4.5rem 5rem;background:rgba(16,10,11,.94)}
 .gallery-lightbox[hidden]{display:none}
 .gallery-lightbox>img{width:auto;max-width:min(100%,1200px);height:auto;max-height:calc(100vh - 9rem);object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .lightbox-close,.lightbox-nav{position:absolute;border:0;background:transparent;color:#fff;text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:600;cursor:pointer}
@@ -2772,3 +2773,9 @@ a[aria-current="page"] > .menu-index__number {
 @media(max-width:800px){
   .hero-intro-copy.hero-invitation-card{top:calc(23.125rem + 44px)}
 }
+
+.booking-preview-note { margin: 0 0 1.25rem; line-height: 1.55; }
+.booking-preview-note a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+
+/* The page already reserves space for its sticky header via scroll-padding. */
+#booking:target, #gathering-inquiry:target { scroll-margin-top: 0; }

@@ -9,6 +9,8 @@
    const active=r&&!isExpired(r);
    if(food){
      food.hidden=!(active&&r.food!==false);
+     const jump=document.querySelector('[data-tonights-special-link]');
+     if(jump)jump.hidden=food.hidden;
      if(active&&r.food!==false){
        document.querySelector('#tonights-special-name').textContent=r.name;
        document.querySelector('#tonights-special-desc').textContent=r.description||'';

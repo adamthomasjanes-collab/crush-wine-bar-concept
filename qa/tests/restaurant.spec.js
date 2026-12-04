@@ -49,3 +49,19 @@ test('mobile navigation opens and closes accessibly', async ({ page }) => {
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
+
+test.describe('mobile gallery', () => {
+  test.use({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+
+  test('the gallery Close button dismisses the photo by touch', async ({ page }) => {
+    await page.goto('');
+    const opener = page.locator('[data-gallery-image]').first();
+    await opener.tap();
+
+    const gallery = page.getByRole('dialog', { name: 'Expanded Crush photography' });
+    await expect(gallery).toBeVisible();
+    await gallery.getByRole('button', { name: 'Next image' }).tap();
+    await gallery.getByRole('button', { name: 'Close image' }).tap();
+    await expect(gallery).toBeHidden();
+  });
+});

@@ -397,7 +397,7 @@ partyButtons.forEach(btn=>btn.addEventListener("click",()=>{
   partyInput.value=btn.dataset.party;
   if(reservationStatus?.classList.contains("error")){ reservationStatus.textContent=""; reservationStatus.className="booking-status"; }
   const submit=document.getElementById("reservationSubmit");
-  if(submit){ submit.disabled=false; submit.textContent=submit.dataset.originalText||"Check availability & reserve"; }
+  if(submit){ submit.disabled=false; submit.textContent=submit.dataset.originalText||"Submit sample reservation"; }
   updateBooking();
 }));
 [bookingDate,bookingTime,occasion].forEach(el=>el&&el.addEventListener("change",()=>{
@@ -406,7 +406,7 @@ partyButtons.forEach(btn=>btn.addEventListener("click",()=>{
     reservationStatus.className="booking-status";
   }
   const submit=document.getElementById("reservationSubmit");
-  if(submit){ submit.disabled=false; submit.textContent=submit.dataset.originalText||"Check availability & reserve"; }
+  if(submit){ submit.disabled=false; submit.textContent=submit.dataset.originalText||"Submit sample reservation"; }
   updateBooking();
 }));
 updateBooking();
@@ -414,7 +414,8 @@ loadOwnerSettings();
 
 document.getElementById("switchToEvent")?.addEventListener("click",()=>{
   document.querySelector('[data-booking-tab="event"]')?.click();
-  document.getElementById("eventInquiryForm")?.scrollIntoView({behavior:"smooth",block:"center"});
+  window.location.hash="#gathering-inquiry";
+  document.getElementById("eventInquiryTab")?.focus({preventScroll:true});
 });
 
 function prepSubmit(form,statusEl,button){
@@ -493,17 +494,17 @@ function finishSubmission(data){
   if(btn){
     btn.disabled=false;
     if(data.ok){
-      btn.textContent=isEvent ? "Inquiry received" : "Confirmed";
+      btn.textContent=isEvent ? "Sample inquiry received" : "Sample reservation received";
       btn.classList.add("success");
     }else{
-      btn.textContent=btn.dataset.originalText || (isEvent ? "Send private-event inquiry" : "Request reservation");
+      btn.textContent=btn.dataset.originalText || (isEvent ? "Submit sample inquiry" : "Submit sample reservation");
       btn.classList.remove("success");
     }
   }
 
   if(data.ok){
     window.trackEvent?.(isEvent?"private_event_success":"reservation_success",{location:isEvent?"private_event_form":"reservation_form"});
-    const heading=isEvent ? "Inquiry received — not yet confirmed" : "Reservation confirmed";
+    const heading=isEvent ? "Demo inquiry received" : "Demo reservation received";
     statusEl.innerHTML=`<strong>${heading}</strong><br>${message}`;
     statusEl.className="booking-status success";
     form?.reset();
@@ -558,15 +559,22 @@ function startResultPolling(token){
     }
     if(btn){
       btn.disabled=false;
-      btn.textContent=btn.dataset.originalText || (isEvent?"Send private-event inquiry":"Check availability & reserve");
+      btn.textContent=btn.dataset.originalText || (isEvent?"Submit sample inquiry":"Submit sample reservation");
     }
   },30000);
 }
 
-// Keep the private-events route close to the reservation flow.
-document.querySelectorAll("[data-open-event]").forEach(link=>link.addEventListener("click",()=>{
-  document.querySelector('[data-booking-tab="event"]')?.click();
-}));
+function selectBookingRoute(hash) {
+  const tabId = {"#booking":"tableBookingTab", "#gathering-inquiry":"eventInquiryTab"}[hash];
+  const tab = tabId && document.getElementById(tabId);
+  if (tab) activateBookingTab(tab);
+}
+selectBookingRoute(window.location.hash);
+window.addEventListener("hashchange", () => selectBookingRoute(window.location.hash));
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href="#booking"], a[href="#gathering-inquiry"]');
+  if (link) selectBookingRoute(link.hash);
+});
 
 // An editorial gallery that remains fully usable by keyboard and touch.
 const galleryItems=[...document.querySelectorAll("[data-gallery-image]")];

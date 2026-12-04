@@ -1,5 +1,5 @@
 (() => {
-  const sections = [...document.querySelectorAll('.menu-specials[id], .menu-list > .menu-section')];
+  const sections = [...document.querySelectorAll('.menu-specials[id]:not([hidden]), .menu-list > .menu-section')];
   const rail = document.querySelector('.menu-jump--compact');
   const navLinks = [...document.querySelectorAll('.menu-jump--compact a, .menu-index a')];
   if (!sections.length || !rail) return;
