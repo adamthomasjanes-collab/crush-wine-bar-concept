@@ -6,4 +6,6 @@ The Case Study's current-site screenshots are retained as limited reference mate
 
 Project-created concept assets are used where the concept needs illustrative material that is not business photography or original event artwork. The Alex Parker live-music graphic is one such concept asset. The oysters and Albariño image in “The first pour” is an AI-generated concept photograph.
 
+The Crispy Duck Wings image (`assets/images/crispy-duck-wings.jpg`) is an AI-generated editorial illustration based on the menu description of honey truffle balsamic and Asiago.
+
 This repository is not the live Crush Wine Bar production website.

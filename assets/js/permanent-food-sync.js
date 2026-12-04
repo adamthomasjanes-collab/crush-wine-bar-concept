@@ -7,8 +7,8 @@ const sections = Object.entries(sectionMap).flatMap(([category, id]) => {
   if (!mount || !document.body.classList.contains('food-page')) return [];
   return [{category, mount, baseline: [...mount.children], managed: false}];
 });
-const anchorsByRecord = new Map(
-  [...document.querySelectorAll('.menu-items article[id][data-food-id]')].map(item => [item.dataset.foodId, item.id])
+const linkedMenuItems = new Map(
+  [...document.querySelectorAll('.menu-items article[id][data-food-id]')].map(item => [item.dataset.foodId, item])
 );
 const winePairings = [...document.querySelectorAll('.wine-pairing[data-food-id]')].map(container => {
   const link = container.matches('a') ? container : container.querySelector('a');
@@ -36,9 +36,39 @@ function nameId(name) {
 function recordId(item) {
   return item.id || nameId(item.name);
 }
-function offered(item, category, categories) {
+function listed(item, category, categories) {
   if (!item) return !categories.has(category);
-  return published(item) && !item.unavailable && Object.hasOwn(sectionMap, item.category);
+  return published(item) && Object.hasOwn(sectionMap, item.category);
+}
+function offered(item, category, categories) {
+  return listed(item, category, categories) && !item?.unavailable;
+}
+
+const dishPage = document.querySelector('.dish-page article[data-dish-id]');
+const dishTitle = dishPage?.querySelector('[data-dish-title]');
+const dishPrice = dishPage?.querySelector('[data-dish-price]');
+const dishDescription = dishPage?.querySelector('[data-dish-description]');
+const dishStatus = dishPage?.querySelector('[data-dish-status]');
+const baselineDish = dishPage && {
+  name: dishTitle.textContent,
+  price: dishPrice.textContent,
+  description: dishDescription.textContent
+};
+
+function syncDish(byId, categories) {
+  if (!dishPage) return;
+  const item = byId.get(dishPage.dataset.dishId);
+  const onMenu = listed(item, dishPage.dataset.category, categories);
+  const details = onMenu && item ? item : baselineDish;
+  dishTitle.textContent = details.name;
+  dishPrice.textContent = details.price || 'Ask for price';
+  dishDescription.textContent = details.description || '';
+  dishPrice.hidden = !onMenu;
+  dishDescription.hidden = !onMenu || !details.description;
+  const state = !onMenu ? 'unlisted' : item?.unavailable ? 'unavailable' : 'available';
+  dishPage.dataset.dishState = state;
+  dishStatus.hidden = state === 'available';
+  dishStatus.textContent = !onMenu ? 'This dish is off the menu.' : item?.unavailable ? 'Currently unavailable' : '';
 }
 function syncPairings(byId, categories) {
   for (const {container, link, label} of winePairings) {
@@ -62,6 +92,7 @@ function apply(){
  const byId = new Map(items.map(item => [recordId(item), item]));
  const categories = new Set(items.map(item => item.category));
  syncPairings(byId, categories);
+ syncDish(byId, categories);
  for (const section of sections) {
    const {category, mount, baseline} = section;
    if (!categories.has(category)) {
@@ -73,8 +104,12 @@ function apply(){
    }
    section.managed = true;
    mount.innerHTML = items.filter(item => item.category === category && published(item)).map(item => {
-     const anchor = anchorsByRecord.get(recordId(item));
-     return `<article${anchor ? ` id="${anchor}"` : ''} class="${item.unavailable?'menu-item-unavailable':''}"><div><h2>${esc(item.name)}</h2>${item.description?`<p>${esc(item.description)}</p>`:''}${item.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}</div><strong>${esc(item.price)}</strong></article>`;
+     const source = linkedMenuItems.get(recordId(item));
+     const href = source?.querySelector('h2 a')?.getAttribute('href');
+     const name = esc(item.name);
+     const title = href ? `<a href="${href}">${name}</a>` : name;
+     const identity = source ? ` id="${source.id}" data-food-id="${source.dataset.foodId}"` : '';
+     return `<article${identity} class="${item.unavailable?'menu-item-unavailable':''}"><div><h2>${title}</h2>${item.description?`<p>${esc(item.description)}</p>`:''}${item.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}</div><strong>${esc(item.price)}</strong></article>`;
    }).join('');
  }
 }
