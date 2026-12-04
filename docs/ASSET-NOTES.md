@@ -8,4 +8,6 @@ Project-created concept assets are used where the concept needs illustrative mat
 
 The Crispy Duck Wings image (`assets/images/crispy-duck-wings.jpg`) is an AI-generated editorial illustration based on the menu description of honey truffle balsamic and Asiago.
 
+The Duckhorn wine dinner image (`assets/images/duckhorn-wine-dinner.jpg`) is an AI-generated editorial illustration of the fifth course, crispy skin duck breast with black cherry gastrique, parsnip purée, charred endive and a glass of red wine.
+
 This repository is not the live Crush Wine Bar production website.

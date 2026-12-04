@@ -1,6 +1,6 @@
 /* Phase 2 concept: one source of truth for temporary/special content.
    In production these records would come from the staff-facing Crush Dashboard. */
-window.CRUSH_CONTENT = {
+const crushContent = {
   specialMenus: [
     {
       id: 'duckhorn-portfolio',
@@ -8,7 +8,9 @@ window.CRUSH_CONTENT = {
       eyebrow: 'Wine dinner',
       title: 'The Duckhorn Portfolio',
       dek: 'Six courses. Six pairings.',
-      dateLabel: 'Tuesday · April 28 · 6 PM',
+      eventDate: 'Tuesday, April 28, 2026',
+      eventTime: '6 PM',
+      get dateLabel() { return `${this.eventDate} · ${this.eventTime}`; },
       showFrom: '2026-01-01',
       removeAfter: '2026-04-28',
       price: '$125++ per guest',
@@ -45,3 +47,5 @@ window.CRUSH_CONTENT = {
     }
   ]
 };
+if (typeof window !== 'undefined') window.CRUSH_CONTENT = crushContent;
+if (typeof module !== 'undefined' && module.exports) module.exports = crushContent;

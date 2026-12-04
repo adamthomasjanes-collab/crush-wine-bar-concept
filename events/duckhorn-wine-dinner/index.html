@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Sample event · Duckhorn Wine Dinner | Crush Wine Bar</title>
+  <meta name="description" content="Explore a sample six-course Duckhorn wine dinner at Crush Wine Bar. {{eventDate}} at {{eventTime}} · {{eventPrice}}.">
+  <link rel="canonical" href="https://crush-wine-bar-preview.netlify.app/events/duckhorn-wine-dinner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crush Wine Bar">
+  <meta property="og:title" content="Sample event · Duckhorn Wine Dinner | Crush Wine Bar">
+  <meta property="og:description" content="{{eventDate}} at {{eventTime}} · {{eventPrice}}. Explore six courses with Duckhorn portfolio wines in this sample event.">
+  <meta property="og:url" content="https://crush-wine-bar-preview.netlify.app/events/duckhorn-wine-dinner/">
+  <meta property="og:image" content="https://crush-wine-bar-preview.netlify.app/assets/images/duckhorn-wine-dinner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crispy skin duck breast with black cherry gastrique and a glass of red wine.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sample event · Duckhorn Wine Dinner | Crush Wine Bar">
+  <meta name="twitter:description" content="{{eventDate}} at {{eventTime}} · {{eventPrice}}. Six courses paired with Duckhorn portfolio wines.">
+  <meta name="twitter:image" content="https://crush-wine-bar-preview.netlify.app/assets/images/duckhorn-wine-dinner.jpg">
+  <meta name="twitter:image:alt" content="Crispy skin duck breast with black cherry gastrique and a glass of red wine.">
+  <link rel="icon" href="../../assets/crush-favicon.png">
+  <link rel="stylesheet" href="../../assets/css/accessibility.css">
+  <link rel="stylesheet" href="../../assets/css/dish.css">
+  <link rel="stylesheet" href="../../assets/css/wine-dinner.css">
+</head>
+<body class="wine-dinner-page">
+  <a class="skip-link" href="#dinner">Skip to event</a>
+  <header>
+    <nav aria-label="Restaurant navigation">
+      <a class="dish-brand" href="../../" aria-label="Crush Wine Bar home"><img src="../../assets/crush-logo-header.svg" alt="" width="68" height="68"></a>
+      <a class="menu-return" href="../../#happening">← What’s on</a>
+    </nav>
+  </header>
+  <main id="dinner">
+    <section class="dinner-intro" aria-labelledby="event-title">
+      <div class="dinner-heading">
+        <p class="dish-category">Sample event · Wine dinner</p>
+        <h1 id="event-title">The Duckhorn Portfolio</h1>
+      </div>
+      <img class="dinner-photo" src="../../assets/images/duckhorn-wine-dinner.jpg" width="1200" height="630" alt="Crispy skin duck breast with black cherry gastrique and a glass of red wine.">
+      <div class="dinner-details">
+        <p class="dinner-date">{{eventDate}} <span>· {{eventTime}}</span></p>
+        <p class="dinner-price">{{eventPrice}}</p>
+        <a class="dinner-booking" href="../../#booking">Preview the booking form</a>
+        <p class="demo-note">Use sample details to try the reservation demo.</p>
+        <div class="dinner-links">
+          <a href="#course-menu">Six-course menu ↓</a>
+          <button id="share-event" data-share-kind="event" type="button" hidden>Share this event</button>
+        </div>
+        <p id="share-status" role="status"></p>
+        <input id="share-url" type="url" aria-label="Event link to copy" readonly hidden>
+      </div>
+    </section>
+    <section class="course-menu" id="course-menu" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">The six-course menu</h2>
+      <p class="menu-lede">Duck in six preparations, from thinly sliced prosciutto to a dark chocolate financier. Each course has its own wine pairing.</p>
+      <ol>{{courseList}}</ol>
+      <a class="dinner-booking" href="../../#booking">Preview the booking form</a>
+    </section>
+  </main>
+  <footer><span>145 Columbus Avenue · Sandusky, Ohio</span><a href="tel:+14195029463">419-502-9463</a></footer>
+  <script src="../../assets/js/share-page.js"></script>
+</body>
+</html>
