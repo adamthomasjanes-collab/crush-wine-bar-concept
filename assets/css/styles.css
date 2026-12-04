@@ -430,7 +430,12 @@ p{font-size:1.02rem;line-height:1.88}
 .large-party-note a{color:#fff}
 
 .event-intro h3{font-size:2.8rem;margin:.6rem 0 1rem}
-.event-intro p:last-child{max-width:600px;color:rgba(255,255,255,.62)}
+.event-intro>p:not(.eyebrow){max-width:600px;color:rgba(255,255,255,.84)}
+.event-next-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:760px;margin:2rem 0 2.5rem;padding:0;list-style:none;counter-reset:event-step}
+.event-next-steps li{position:relative;padding:1rem 1rem 1rem 2.9rem;border-top:1px solid rgba(255,255,255,.28);counter-increment:event-step}
+.event-next-steps li::before{content:"0" counter(event-step);position:absolute;left:0;top:1rem;color:var(--champagne);font-size:.7rem;font-weight:700;letter-spacing:.12em}
+.event-next-steps strong{display:block;color:#fff;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.event-next-steps span{display:block;margin-top:.45rem;color:rgba(255,255,255,.84);font-size:.82rem;line-height:1.5}
 .event-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0 1rem}
 .event-notes{display:block;margin-bottom:1.5rem}
 .event-notes textarea{resize:vertical}
@@ -446,7 +451,7 @@ p{font-size:1.02rem;line-height:1.88}
   .party-buttons{grid-template-columns:repeat(4,1fr)}
   .party-buttons button:nth-child(5){border-left:0;border-top:1px solid rgba(255,255,255,.13)}
   .party-buttons button:nth-child(n+5){border-top:1px solid rgba(255,255,255,.13)}
-  .booking-fields,.event-fields{grid-template-columns:1fr}
+  .booking-fields,.event-fields,.event-next-steps{grid-template-columns:1fr}
   .booking-rules div{display:block}
   .booking-rules strong{display:block;text-align:left;margin-top:.35rem}
 }
@@ -463,6 +468,19 @@ p{font-size:1.02rem;line-height:1.88}
 .text-button{background:none;border:0;padding:0;color:#fff;text-decoration:underline;cursor:pointer;font:400 .86rem var(--sans)}
 .reservation-demo-banner{padding:.8rem 6vw;background:#e9dfd0;color:#5b1f2b;border-top:1px solid rgba(91,31,43,.12);border-bottom:1px solid rgba(91,31,43,.12);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
 @media(max-width:800px){.guest-fields{grid-template-columns:1fr}}
+
+/* Reservation controls use explicit rows instead of squeezing three native
+   controls together. This is deliberately conservative for touch devices:
+   iPad Chrome uses WebKit and can report a wider layout viewport than the
+   physical screen, particularly when page zoom is involved. */
+@media (min-width:701px){
+  .booking-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking-fields label:last-child{grid-column:1/-1}
+}
+@media (min-width:701px) and (max-width:1439px), (min-width:701px) and (hover:none) and (pointer:coarse){
+  .booking-fields{grid-template-columns:1fr}
+  .booking-fields label:last-child{grid-column:auto}
+}
 
 /* Image-first cover: photograph, then invitation */
 .hero-intro{display:grid;grid-template-columns:1fr;grid-template-areas:"media" "content";min-height:0;padding:84px 0 0;gap:0;background:var(--ivory)}
@@ -502,6 +520,8 @@ p{font-size:1.02rem;line-height:1.88}
 .hero-invitation-card .hero-actions{margin-top:1.6rem}
 .hero-invitation-card .button.primary{padding:.7rem 0;border:0;border-bottom:1px solid rgba(91,31,43,.65);background:transparent;color:var(--burgundy);font-size:.7rem}
 .hero-invitation-card .button.primary:hover{background:transparent;color:#2f0d15;border-bottom-color:var(--burgundy)}
+.hero-invitation-card .button.ghost{border-color:rgba(91,31,43,.65);color:var(--burgundy)}
+.hero-invitation-card .button.ghost:hover{background:rgba(91,31,43,.08);color:#2f0d15;border-color:var(--burgundy)}
 .hero-invitation-image .hero-image-note,.hero-invitation-image>span{display:none}
 @keyframes hero-room-drift{from{transform:scale(1)}to{transform:scale(1.03)}}
 
@@ -696,10 +716,19 @@ p{font-size:1.02rem;line-height:1.88}
   .crush-nav__panel .crush-nav__panel-reserve{margin-top:12px;justify-content:center;background:var(--champagne);color:var(--cabernet);border:1px solid var(--champagne);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}.crush-nav__panel .crush-nav__panel-reserve span{color:var(--cabernet)}
 }
 
-@media(max-width:760px){
+/* The compact dock is the complete practical-action group for tablets and
+   phones. Keeping it through the mid-width header range prevents the phone
+   action from disappearing when the top navigation is compressed. */
+@media(max-width:1240px){
+  .restaurant-page .crush-nav__actions{display:none}
   body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   .crush-nav__dock{position:fixed;z-index:100;left:clamp(14px,5vw,28px);right:clamp(14px,5vw,28px);bottom:max(0px,env(safe-area-inset-bottom));width:auto;min-height:56px;padding:0;display:grid;grid-template-columns:1fr 1.08fr 1fr;overflow:visible;background:var(--paper);border:1px solid var(--charcoal);box-shadow:0 -13px 18px -15px rgba(20,10,12,.48);transform:translateZ(0)}
   .crush-nav__dock a{min-width:0;min-height:54px;padding:6px 5px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;text-decoration:none;border-right:1px solid var(--charcoal);font:650 clamp(.64rem,2.9vw,.78rem)/1.05 var(--sans);letter-spacing:.085em;text-transform:uppercase;white-space:nowrap}.crush-nav__call{background:var(--cabernet);color:#fff;letter-spacing:.045em}.crush-nav__menu{background:var(--paper);color:var(--charcoal)}.crush-nav__directions{border-right:0!important;background:var(--champagne);color:var(--cabernet)}.crush-nav__menu b{margin-top:2px;font:400 .88rem/1 var(--sans)}
+}
+
+/* On a burgundy phone dock, the call action needs its own light edge. */
+@media(max-width:700px){
+  .crush-nav__dock .crush-nav__call{box-shadow:inset 0 0 0 1px rgba(255,255,255,.92)}
 }
 
 /* Mobile cover: the room begins immediately beneath the navigation, edge to edge. */
@@ -1809,6 +1838,23 @@ header.scrolled .brand img{
   cursor: pointer;
   width: 22px;
   height: 22px;
+}
+
+/* iPad Chrome uses WebKit's native date field. Its picker indicator cannot
+   reliably be hidden or repositioned, so do not layer a second custom glyph
+   over it. Let the platform control sit within the field normally. */
+@media (hover:none) and (pointer:coarse){
+  .booking-fields input[type="date"],
+  .event-fields input[type="date"] {
+    padding-right:.9rem;
+    background-image:none;
+  }
+  .booking-fields input[type="date"]::-webkit-calendar-picker-indicator,
+  .event-fields input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity:1 !important;
+    width:auto;
+    height:auto;
+  }
 }
 
 

@@ -1,0 +1,24 @@
+.tcs-badge{position:relative;display:inline-flex;align-items:center;gap:.55em;color:inherit;font:inherit;font-size:18px;line-height:1.15;text-decoration:none;opacity:.8;transition:opacity .2s}
+.tcs-badge:hover,.tcs-badge:focus-visible{opacity:1}
+.tcs-badge .tcs-chip{width:30px;height:30px;flex:none;overflow:visible}
+.tcs-badge .tcs-text{display:flex;flex-direction:column}
+.tcs-badge small{font-size:max(14px, .78em);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.tcs-badge b{font-weight:700;letter-spacing:.01em}
+.tcs-badge .tcs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tcs-badge .tcs-shut,.tcs-badge .tcs-wave{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.tcs-badge .tcs-open{animation:tcs-o 5.2s steps(1,end) infinite}
+.tcs-badge .tcs-shut{animation:tcs-s 5.2s steps(1,end) infinite}
+.tcs-badge .tcs-fig{animation:tcs-hop 9s steps(1,end) infinite}
+.tcs-badge:hover .tcs-wave,.tcs-badge:focus-visible .tcs-wave{animation:tcs-w .5s steps(1,end) infinite}
+}
+@keyframes tcs-o{0%,100%{opacity:1}94%{opacity:0}97%{opacity:1}}
+@keyframes tcs-s{0%,100%{opacity:0}94%{opacity:1}97%{opacity:0}}
+@keyframes tcs-hop{0%,100%{transform:none}90%{transform:translateY(-1px)}92%{transform:translateY(-2px)}94%{transform:translateY(-1px)}96%{transform:none}}
+@keyframes tcs-w{0%{opacity:1}50%{opacity:0}}
+/* Shared footer placement for the Crush website and supporting pages. */
+.tcs-signature.tcs-signature{display:flex;justify-content:flex-end;align-items:center;box-sizing:border-box;width:100%;grid-column:1/-1;margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,.3);color:inherit}
+.tcs-signature .tcs-badge{min-height:44px;color:inherit;font-family:Arial,sans-serif;text-decoration:none;text-transform:none;letter-spacing:normal;text-align:left}
+.tcs-signature .tcs-badge:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+footer.tcs-signature{margin:0;padding:1rem 6vw;background:#1d1a19;color:#eee8e1;border-top:1px solid #514644}
+.tcs-signature.tcs-signature--inset{margin-top:2rem;padding:1rem 0 0;background:transparent;color:inherit;border-top:1px solid #b9afa3}

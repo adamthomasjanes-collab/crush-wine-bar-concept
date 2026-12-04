@@ -20,7 +20,11 @@
 
   const update = () => {
     frame = 0;
-    const marker = nav.getBoundingClientRect().height + 40;
+    // The presentation rail can place this navigation below the viewport top.
+    // Use the bar's actual viewport edge, not the nav's height alone, so a
+    // Case Study jump is labeled by its destination rather than the chapter above it.
+    const marker = (nav.querySelector('.pm-nav__bar')?.getBoundingClientRect().bottom ||
+      nav.getBoundingClientRect().bottom) + 40;
     let active = stops[0];
 
     for (const stop of stops) {

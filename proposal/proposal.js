@@ -11,6 +11,87 @@
   const heroCaption = document.querySelector('.hero figcaption');
   if (heroCaption) heroCaption.innerHTML = 'Wine, cocktails,<br>and dinner.<br>One connected story.';
 
+  // Keep the proposal anchored in durable guest-journey observations rather
+  // than transient conditions that may have existed on a single live-site visit.
+  const reviewObservation = document.querySelector('.review-observation');
+  if (reviewObservation) {
+    reviewObservation.innerHTML = `
+      <p class="eyebrow">What the guest journey asks of the website</p>
+      <h3>Crush has substantial dining, wine, reservation, and contact information. The opportunity is to make the strongest next decision easier.</h3>
+      <div class="review-observation__grid">
+        <p><strong>Explore:</strong> Food, wine, Kitchenbar, drinks, and atmosphere deserve a connected path that helps a guest picture the night.</p>
+        <p><strong>Decide:</strong> Menu, booking, phone, directions, and private-event information should remain close to hand when a guest is ready to act.</p>
+        <p><strong>Keep what works:</strong> Crush can continue using its established booking and operational tools; the new site clarifies the path into them.</p>
+      </div>
+      <small>These are concept-level experience observations. The final workflow and any integrations are confirmed with Crush during scoping.</small>`;
+  }
+
+  const keepWorks = document.querySelector('#keep-works');
+  if (keepWorks && !keepWorks.querySelector('.existing-systems-promise')) {
+    const systemsPromise = document.createElement('aside');
+    systemsPromise.className = 'owner-reassurance existing-systems-promise';
+    systemsPromise.innerHTML = `
+      <p class="eyebrow">Existing systems promise</p>
+      <h3>Improve the path into the tools Crush already trusts.</h3>
+      <p>The new website improves the path into Crush’s established booking, email, and other approved working services. It does not replace them unless Crush identifies a real operational reason and approves a separately scoped change.</p>`;
+    keepWorks.append(systemsPromise);
+  }
+
+  const packageMath = {
+    Foundation: [
+      ['Website + content foundation', '$2,450'],
+      ['Menu, wine, reservation + private-event paths', '$1,350'],
+      ['Search, analytics, testing, training + launch', '$800'],
+      ['Total project investment', '$4,600'],
+    ],
+    Growth: [
+      ['Foundation', '$4,600'],
+      ['Connected content + private-event conversion', '$1,800'],
+      ['Campaign, local search + measurement layer', '$1,200'],
+      ['Total project investment', '$7,600'],
+    ],
+    Signature: [
+      ['Growth', '$7,600'],
+      ['Protected Dashboard foundation', '$2,300'],
+      ['Starting project investment', '$9,900'],
+    ],
+  };
+
+  document.querySelectorAll('.package-card').forEach((card) => {
+    const tier = card.firstElementChild?.textContent.trim();
+    const rows = packageMath[tier];
+    if (!rows || card.querySelector('.package-investment-breakdown')) return;
+    const breakdown = document.createElement('div');
+    breakdown.className = 'package-investment-breakdown';
+    breakdown.setAttribute('aria-label', `${tier} investment breakdown`);
+    breakdown.innerHTML = `<span>How this investment is organized</span><dl>${rows.map(([label, amount], index) => `<div${index === rows.length - 1 ? ' class="package-investment-breakdown__total"' : ''}><dt>${label}</dt><dd>${amount}</dd></div>`).join('')}</dl>`;
+    card.querySelector('.package-details')?.before(breakdown);
+  });
+
+  const signatureCallout = document.querySelector('.package-feature-callout--ai');
+  if (signatureCallout) {
+    signatureCallout.innerHTML = `<span>Staff-reviewed promotion workflow</span><p>Staff supplies confirmed facts once. The Dashboard can prepare a first draft of website copy, social-ready language, and a Crush-branded promotional visual for review.</p><small><b>Control stays with Crush:</b> staff reviews and approves every publication.</small>`;
+  }
+
+  const scopeConfirmation = document.querySelector('#scope');
+  if (scopeConfirmation && !scopeConfirmation.querySelector('.agreement-checklist')) {
+    const checklist = document.createElement('aside');
+    checklist.className = 'agreement-checklist';
+    checklist.innerHTML = `
+      <p class="eyebrow">Before the agreement</p>
+      <h3>We confirm the details that make the work real.</h3>
+      <ul>
+        <li>The exact pages and guest paths</li>
+        <li>Supplied menus, wine, operating facts, and content ownership</li>
+        <li>Booking and private-event workflow, including approved service handoffs</li>
+        <li>High-resolution assets and any justified photography gap</li>
+        <li>The decision-maker, review points, timing, and launch responsibilities</li>
+        <li>Hosting, third-party costs, and anything outside the agreed scope</li>
+      </ul>
+      <p>Scope can change—but only with a written conversation about the reason, price, and timing first.</p>`;
+    scopeConfirmation.querySelector('.scope-promise')?.before(checklist);
+  }
+
   // The Proposal should preview the staff experience, then let the real
   // Dashboard do the demonstrating. A static capture is clearer than a
   // cramped non-functional mini interface on narrow presentation screens.
@@ -244,10 +325,18 @@ const operationsSection = document.getElementById('success');
     // Cost-of-inaction stays available in-page but is intentionally omitted from the short decision navigation.
   }
   const cards = [...document.querySelectorAll('.package-card')];
+  const FIRST_PROJECT_MIN = 2500, FIRST_PROJECT_MAX = 9900;
   const packageGrid = document.querySelector('.package-grid');
-  const packagePrices = {Foundation:'$4,500',Growth:'$7,500',Signature:'$11,500'};
+  const packagePrices = {Foundation:'$4,600',Growth:'$7,600',Signature:'Starts at $9,900'};
   const packageName = value => (value || '').split('·')[0].trim();
   const selectionControl = card => card.querySelector('.package-card__action');
+  const signatureCard = cards.find(card => packageName(card.querySelector('span')?.textContent) === 'Signature');
+  if (signatureCard) {
+    const price = signatureCard.querySelector(':scope > strong');
+    if (price) price.textContent = 'Starts at $9,900';
+    const promise = signatureCard.querySelector('.package-promise');
+    if (promise) promise.insertAdjacentHTML('afterend', '<p class="package-phase-note"><strong>Starting scope:</strong> this establishes the highest-value publishing foundation first. Expanded Dashboard tools, AI assistance, automation, and longer-term optimization are optional later additions, defined and priced only if Crush chooses them.</p>');
+  }
   if (packageGrid) {
     packageGrid.setAttribute('role', 'radiogroup');
     packageGrid.setAttribute('aria-label', 'Choose a starting package');
@@ -283,11 +372,25 @@ control.textContent = selected ? 'Selected' : `Select ${name.toLowerCase()}`;
   });
   const money = value => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
   const summary = $('#selection-name'), select = $('#package-select'), subject = $('#conversation-subject'), outcome = $('#outcome-select'), notes = $('#conversation-notes'), email = $('#email-draft'), custom = $('#custom-selection');
+  const signatureSelect = select?.querySelector('option[value="Signature"]');
+  if (signatureSelect) signatureSelect.textContent = 'Signature roadmap · starts at $9,900';
   const builder = $('#package-builder'), toggle = $('#builder-toggle'), base = $('#builder-base'), total = $('#builder-total'), advice = $('#builder-advice'), moduleGuidance = $('#builder-module-guidance');
+  const signatureBase = base?.querySelector('option[value="Signature"]');
+  if (signatureBase) {
+    signatureBase.dataset.price = '9900';
+    signatureBase.textContent = 'Signature roadmap · starts at $9,900';
+  }
+  const builderHeading = builder?.querySelector('.builder-heading');
+  if (builderHeading && !builderHeading.querySelector('.calculator-policy')) {
+    const policy = document.createElement('p');
+    policy.className = 'calculator-policy';
+    policy.textContent = 'Related additions can earn a 4% break at three items or 8% at five, only when the work genuinely shares effort. Larger combinations begin with a defined starting scope; any later additions are named and priced separately before work begins.';
+    builderHeading.append(policy);
+  }
   const modules = [...document.querySelectorAll('.module-card')];
   const selectedModules = new Set();
   function checked(){return modules.map(card=>card.querySelector('input')).filter(input=>input.checked&&!input.disabled)}
-  function draft(){if(!email)return;const body=['Hello Adam,','',`The package closest to our needs: ${select?.value||'Foundation'}`,`Custom combination considered: ${custom?.value||'Foundation · $4,500'}`,`Our primary outcome: ${outcome?.value||''}`,'','What you should know before we talk:',notes?.value.trim()||'Not provided yet.','','Please contact us to discuss next steps.'].join('\n');email.href=`mailto:AdamThomasJanes@gmail.com?subject=${encodeURIComponent(subject?.value||'Crush Wine Bar — proposal discussion')}&body=${encodeURIComponent(body)}`}
+  function draft(){if(!email)return;const body=['Hello Adam,','',`The package closest to our needs: ${select?.value||'Foundation'}`,`Custom combination considered: ${custom?.value||'Foundation · $4,600'}`,`Our primary outcome: ${outcome?.value||''}`,'','What you should know before we talk:',notes?.value.trim()||'Not provided yet.','','Please contact us to discuss next steps.'].join('\n');email.href=`mailto:AdamThomasJanes@gmail.com?subject=${encodeURIComponent(subject?.value||'Crush Wine Bar — proposal discussion')}&body=${encodeURIComponent(body)}`}
   function update(){
     if(!base)return;
     const choice=base.selectedOptions[0], name=choice.value, price=Number(choice.dataset.price);
@@ -301,11 +404,11 @@ control.textContent = selected ? 'Selected' : `Select ${name.toLowerCase()}`;
       const val=input.dataset.priceMin?`Usually +${money(+input.dataset.priceMin)}–${money(+input.dataset.priceMax)}`:`+${money(+input.dataset.price)}`;
       card.querySelector('[data-module-price]').textContent=val;
     }
-    if(moduleGuidance)moduleGuidance.textContent=name==='Foundation'?'Foundation can be expanded with guest-acquisition, event, campaign, or specialized production support.':name==='Growth'?'Growth already includes the primary acquisition, event, local-search, connected-content, and marketing-email modules. Add only campaign, care, or specialized production support that serves a real need.':'Signature already includes Crush’s primary website, guest-acquisition, event, reputation, campaign, and 90-day support system. Add only specialized production or additional ongoing support when it is useful.';
-    const items=checked(),min=price+items.reduce((n,i)=>n+ +(i.dataset.priceMin||i.dataset.price||0),0),max=price+items.reduce((n,i)=>n+ +(i.dataset.priceMax||i.dataset.price||0),0),estimate=min===max?money(min):`${money(min)}–${money(max)}`;
+    if(moduleGuidance)moduleGuidance.textContent=name==='Foundation'?'Foundation can be expanded with guest-acquisition, event, campaign, or specialized production support.':name==='Growth'?'Growth already includes the primary acquisition, event, local-search, connected-content, and marketing-email modules. Add only campaign, care, or specialized production support that serves a real need.':'Signature starts with the protected Dashboard foundation. Add AI assistance, automation, expanded reporting, or longer-term support only when the workflow earns it.';
+    const items=checked(), additionsMin=items.reduce((n,i)=>n+ +(i.dataset.priceMin||i.dataset.price||0),0), additionsMax=items.reduce((n,i)=>n+ +(i.dataset.priceMax||i.dataset.price||0),0), bundleRate=items.length>=5?.08:items.length>=3?.04:0, min=price+additionsMin*(1-bundleRate),max=price+additionsMax*(1-bundleRate),fullEstimate=min===max?money(min):`${money(min)}–${money(max)}`,firstProject=Math.max(FIRST_PROJECT_MIN,Math.min(FIRST_PROJECT_MAX,min)),phased=min>FIRST_PROJECT_MAX,estimate=phased?`${money(firstProject)} starting scope`:fullEstimate;
     if(total)total.textContent=estimate;
     if(custom)custom.value=`${name} · estimated ${estimate} · ${items.length?items.map(i=>i.value).join('; '):'no optional modules selected'}`;
-    if(advice)advice.textContent=items.some(i=>i.dataset.range)?'This estimate includes variable-scope work. Exact pricing is confirmed after approved systems, access, third-party costs, and deliverables are known.':name==='Foundation'?'Foundation provides the essential guest journey, strong use of supplied high-resolution imagery, a clear path into Crush’s existing OpenTable workflow, menu access, conversion paths, accessibility foundations, and owner handoff.':name==='Growth'?'Growth adds connected publishing, private-event sales support, local search, asset preparation, and coordinated launch communication.':'Signature adds the 90-day campaign, reputation, care, and optimization layer on top of Growth.';
+    if(advice)advice.textContent=phased?`The full selected combination models at ${fullEstimate}. Start with a clearly defined ${money(firstProject)} scope, then add the remaining work only if it is still useful and approved.`:items.some(i=>i.dataset.range)?'This estimate includes variable-scope work. Exact pricing is confirmed after approved systems, access, third-party costs, and deliverables are known.':bundleRate?`${items.length} related additions share one project, so the additions receive a modest ${Math.round(bundleRate*100)}% bundle advantage. The starting package is not discounted.`:name==='Foundation'?'Foundation provides the essential guest journey, strong use of supplied high-resolution imagery, a clear path into Crush’s existing OpenTable workflow, menu access, conversion paths, accessibility foundations, and owner handoff.':name==='Growth'?'Growth adds connected publishing, private-event sales support, local search, asset preparation, and coordinated launch communication.':'Signature adds the 90-day campaign, reputation, care, and optimization layer on top of Growth.';
     draft();
   }
   function choose(card){const control=selectionControl(card),pkg=control?.dataset.package||card.querySelector('span')?.textContent.trim(),price=control?.dataset.price||card.querySelector('strong')?.textContent.trim();if(!pkg)return;cards.forEach(item=>{const itemControl=selectionControl(item);const active=item===card;item.classList.toggle('is-selected',active);
@@ -365,5 +468,3 @@ if(itemControl)itemControl.textContent=active?'Selected':`Select ${itemControl.d
   }
 
 })();
-
-

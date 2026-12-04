@@ -7,14 +7,15 @@
 <meta content="noindex,nofollow,noarchive,nosnippet,noimageindex" name="robots"/>
 <meta content="Explore the wine list at Crush Wine Bar in Sandusky, Ohio." name="description"/>
 <title>Wine List | Crush Wine Bar</title>
-<link href="https://adamthomasjanes.com/crush/drinks/" rel="canonical"/>
+<link href="https://crush-wine-bar-preview.netlify.app/drinks/" rel="canonical"/>
 <link href="../assets/crush-favicon.png?v=2" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../assets/crush-favicon.webp?v=2" rel="icon" type="image/webp"/>
 <link href="../assets/css/menu.css" rel="stylesheet"/>
-<link href="../assets/css/accessibility.css" rel="stylesheet"/><link href="../assets/css/presentation-nav.css" rel="stylesheet"/>
+<link href="../assets/css/accessibility.css" rel="stylesheet"/>
+<link href="../assets/css/studio-signature.css" rel="stylesheet"/>
 </head>
 <body class="wine-page">
-<a class="skip-link" href="#main-content">Skip to wine list</a><nav aria-label="Concept presentation" class="presentation-nav"><div class="presentation-nav__inner"><a href="../case-study/"><span>01</span>Case study</a><a aria-current="page" href="../"><span>02</span>Restaurant</a><a href="../proposal/"><span>03</span>Proposal</a></div></nav>
+<a class="skip-link" href="#main-content">Skip to wine list</a>
 <header class="crush-nav menu-site-nav" id="siteHeader">
 <div class="crush-nav__bar">
 <a aria-label="Crush Wine Bar home" class="crush-nav__logo" href="../"><img alt="" height="512" src="../assets/crush-logo-header.svg" width="512"/></a>
@@ -49,7 +50,7 @@
 </div>
 </header>
 <main id="main-content" tabindex="-1">
-<section class="menu-intro"><div class="menu-intro__title"><p class="eyebrow">The wine list</p><h1>Something worth opening.</h1></div><div class="menu-intro__copy"><p>Wines by the taste, glass, and bottle—chosen for the bar, the table, and the evening ahead.</p><a class="menu-crosslink" href="../menu/">View the food menu →</a></div></section>
+<section class="menu-intro"><div class="menu-intro__title"><p class="eyebrow">The wine list</p><h1>Something worth opening.</h1></div><div class="menu-intro__copy"><p>Start with something familiar—or choose by mood: crisp and bright, generous and full, bubbly, or a little sweet. Every selection is available by taste, glass, or bottle.</p><a class="menu-crosslink" href="../menu/">View the food menu →</a></div></section>
 <section aria-labelledby="wineIndexTitle" class="menu-index menu-index--wine">
 <div class="menu-index__heading">
 <p class="eyebrow">Explore the wine list</p>
@@ -63,7 +64,17 @@
 <a href="#cellar"><span class="menu-index__number">05</span><strong>Cellar</strong><small>Reserve &amp; bottle-only selections</small></a>
 </nav>
 </section>
-<nav aria-label="Quick wine section navigation" class="menu-jump menu-jump--compact"><a href="#whites">Whites</a><a href="#reds">Reds</a><a href="#sparkling-rose">Sparkling &amp; rosé</a><a href="#dessert-port">Dessert wine</a><a href="#cellar">Cellar</a>
+<nav aria-label="Browse wine list sections" class="menu-jump menu-jump--compact">
+  <label class="menu-jump__select" for="wineCategorySelect">
+    <span>Wine category</span>
+    <select id="wineCategorySelect">
+      <option data-compact-label="Whites" data-full-label="Whites — taste, glass &amp; bottle" value="#whites">Whites — taste, glass &amp; bottle</option>
+      <option data-compact-label="Reds" data-full-label="Reds — taste, glass &amp; bottle" value="#reds">Reds — taste, glass &amp; bottle</option>
+      <option data-compact-label="Sparkling &amp; rosé" data-full-label="Sparkling &amp; rosé — toast &amp; table" value="#sparkling-rose">Sparkling &amp; rosé — toast &amp; table</option>
+      <option data-compact-label="Dessert wine" data-full-label="Dessert wine — one last glass" value="#dessert-port">Dessert wine — one last glass</option>
+      <option data-compact-label="Cellar" data-full-label="Cellar — reserve bottles" value="#cellar">Cellar — reserve bottles</option>
+    </select>
+  </label>
 </nav><section aria-label="Crush Wine Bar wine list" class="menu-list">
 <section class="menu-section" id="whites"><header class="menu-section__heading"><h2>Whites by the taste, glass &amp; bottle</h2><p>3 oz · 6 oz · bottle</p></header><div class="menu-items wine-items">
 <article><h2>Chardonnay, Heritage Reserve, Deloach</h2><p>California. Lush and creamy with orange blossom, vanilla, pear, green apple, and mango.</p><span class="wine-meta">3 oz · 6 oz · bottle</span></article>
@@ -104,9 +115,16 @@
 <article><h2>Vì de Visciola, Vignamato</h2><p>Marche, Italy.</p></article><article><h2>20 Year Tawny Port, Sandeman</h2><p>Douro, Portugal.</p></article><article><h2>Ruby Port, Fonseca</h2><p>Douro, Portugal.</p></article><article><h2>Ice Wine Vidal Reserve, Pillitteri Estate Winery</h2><p>VQA Niagara-on-the-Lake, Canada.</p></article><article><h2>Ice Wine Vidal Reserve, Firelands Winery</h2><p>Sandusky, Ohio.</p></article><article><h2>Ice Wine Vidal, Ferrante</h2><p>Grand River Valley, Ohio.</p></article><article><h2>Dornfelder, Fritz Windisch</h2><p>Rheinhessen, Germany.</p></article>
 </div></section>
 <section class="menu-section" id="cellar"><header class="menu-section__heading"><h2>Cellar selection</h2><p>Whites, reds &amp; bottle-only wines</p></header><p class="wine-note">The cellar selection covers Chardonnay, Sauvignon Blanc and Fumé Blanc, white Pinot and Riesling, Cabernet Sauvignon, Merlot, Zinfandel, Malbec, Syrah, Bordeaux, Burgundy, Rioja, Pinot Noir, Chianti, blends, and notable reds. Ask the team about the current bottle list and availability.</p></section>
+<aside class="menu-list__closing">
+<p class="eyebrow">Make a night of it</p>
+<h2>Found your pour?</h2>
+<p>Reserve a table, settle in, and let the team help with the next glass.</p>
+<a class="menu-crosslink" data-track="reserve_wine_menu_click" data-track-location="wine_menu_closing" href="../#visit">Reserve a table →</a>
+</aside>
 </section>
 </main>
-<footer><span>Crush Wine Bar</span><span>145 Columbus Ave · Sandusky, Ohio</span><a href="tel:+14195029463">419-502-9463</a></footer><nav aria-label="Quick actions" class="crush-nav__dock">
+<footer><span>Crush Wine Bar</span><span>145 Columbus Ave · Sandusky, Ohio</span><a href="tel:+14195029463">419-502-9463</a><div class="tcs-signature"><a class="tcs-badge" href="https://www.tinychipstudio.com/" target="_blank" rel="noopener"><svg class="tcs-chip" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g class="tcs-fig"><g><path fill="currentColor" d="M6 13h1v1h-1zM9 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1z"/></g><g><path fill="currentColor" d="M4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM1 4h2v1h-2zM13 4h2v1h-2zM1 6h2v1h-2zM13 6h2v1h-2zM1 9h2v1h-2zM13 9h2v1h-2zM1 11h2v1h-2zM13 11h2v1h-2zM4 13h1v1h-1zM11 13h1v1h-1zM4 14h1v1h-1zM11 14h1v1h-1z"/><path fill="currentColor" d="M4 3h9v1h-9zM3 4h2v1h-2zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#ffffff" d="M5 4h6v1h-6z"/><path fill="#fffdf6" d="M11 4h1v1h-1zM4 5h1v1h-1zM6 5h5v1h-5zM4 6h7v1h-7zM4 7h7v1h-7zM4 8h7v1h-7zM4 9h7v1h-7zM4 10h7v1h-7z"/><path fill="#c7ff58" d="M5 5h1v1h-1z"/><path fill="#e6e0cf" d="M11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM4 11h8v1h-8z"/></g><g class="tcs-wave"><path fill="currentColor" d="M15 3h1v1h-1zM15 4h1v1h-1zM15 5h1v1h-1zM13 6h3v1h-3z"/></g><g class="tcs-open"><path fill="#0b0d11" d="M6 6h1v1h-1zM9 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM9 9h1v1h-1zM6 10h3v1h-3z"/><path fill="#ff69bd" d="M5 9h1v1h-1zM10 9h1v1h-1z"/></g><g class="tcs-shut"><path fill="#0b0d11" d="M6 7h1v1h-1zM9 7h1v1h-1zM9 9h1v1h-1zM6 10h3v1h-3z"/><path fill="#ff69bd" d="M5 9h1v1h-1zM10 9h1v1h-1z"/></g></g></svg><span class="tcs-text"><small>Website by</small><b>tinychipstudio.com</b></span><span class="tcs-sr"> (opens in a new tab)</span></a></div>
+</footer><nav aria-label="Quick actions" class="crush-nav__dock">
 <a class="crush-nav__call" href="tel:+14195029463">419-502-9463</a>
 <a class="crush-nav__menu" href="../menu/">Food menu <b aria-hidden="true">→</b></a>
 <a class="crush-nav__directions" href="https://www.google.com/maps/search/?api=1&amp;query=Crush+Wine+Bar%2C+145+Columbus+Ave%2C+Sandusky%2C+OH+44870" rel="noopener noreferrer" target="_blank">Directions</a>
@@ -118,7 +136,18 @@
 (function(){
  const KEY='crushDemoWineRecordsV1';
  const norm=v=>String(v||'').trim().toLowerCase();
- function apply(){let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){};document.querySelectorAll('.wine-items > article').forEach(article=>{const h=article.querySelector('h2');if(!h)return;const original=article.dataset.originalWineTitle||h.textContent.trim();article.dataset.originalWineTitle=original;const saved=state[norm(original)]||state[norm(h.textContent)];article.querySelectorAll('.wine-demo-status').forEach(n=>n.remove());if(!saved)return;if(saved.title)h.textContent=saved.title;const p=article.querySelector('p');if(p&&(saved.region||saved.note))p.textContent=[saved.region,saved.note].filter(Boolean).join('. ')+(saved.note?'.':'');let meta=article.querySelector('.wine-meta');if((saved.glass||saved.bottle)&&meta){meta.textContent=[saved.glass&&('Glass '+saved.glass),saved.bottle&&('Bottle '+saved.bottle)].filter(Boolean).join(' · ')}const unavailable=saved.status==='Hidden / unavailable';article.classList.toggle('is-unavailable',unavailable);if(unavailable){const badge=document.createElement('span');badge.className='wine-demo-status';badge.textContent='Currently unavailable';article.appendChild(badge)}})}
+ const sweetnessLabels=['','Dry','Slightly dry','Off-dry','Slightly sweet','Sweet'];
+ const defaultSweetness=title=>{const name=String(title||'').toLowerCase();if(/ice wine|moscato|visciola/.test(name))return 5;if(/tawny|ruby port|select harvest/.test(name))return 4;if(/gewürz|chenin|zinfandel/.test(name))return 3;if(/shiraz|red blend|viognier|chardonnay|rosé prosecco/.test(name))return 2;return 1};
+ function addSweetnessMeter(article,level){
+   article.querySelectorAll('.wine-sweetness').forEach(node=>node.remove());
+   const meter=document.createElement('span');
+   meter.className='wine-sweetness';
+   meter.setAttribute('aria-label',`Sweetness: ${sweetnessLabels[level]} (${level} of 5)`);
+   meter.innerHTML=`<span class="wine-sweetness__name">Dry</span><span aria-hidden="true" class="wine-sweetness__dots">${Array.from({length:5},(_,i)=>`<i class="${i===level-1?'is-current':''}"></i>`).join('')}</span><span class="wine-sweetness__name">Sweet</span>`;
+   const meta=article.querySelector('.wine-meta');
+   (meta||article).insertAdjacentElement(meta?'beforebegin':'beforeend',meter);
+ }
+ function apply(){let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){};document.querySelectorAll('.wine-items > article').forEach(article=>{const h=article.querySelector('h2');if(!h)return;const original=article.dataset.originalWineTitle||h.textContent.trim();article.dataset.originalWineTitle=original;const saved=state[norm(original)]||state[norm(h.textContent)];article.querySelectorAll('.wine-demo-status').forEach(n=>n.remove());if(saved){if(saved.title)h.textContent=saved.title;const p=article.querySelector('p');if(p&&(saved.region||saved.note))p.textContent=[saved.region,saved.note].filter(Boolean).join('. ')+(saved.note?'.':'');let meta=article.querySelector('.wine-meta');if((saved.glass||saved.bottle)&&meta){meta.textContent=[saved.glass&&('Glass '+saved.glass),saved.bottle&&('Bottle '+saved.bottle)].filter(Boolean).join(' · ')}const unavailable=saved.status==='Hidden / unavailable';article.classList.toggle('is-unavailable',unavailable);if(unavailable){const badge=document.createElement('span');badge.className='wine-demo-status';badge.textContent='Currently unavailable';article.appendChild(badge)}}addSweetnessMeter(article,Number(saved?.sweetness)||defaultSweetness(original))})}
  apply();window.addEventListener('focus',apply);window.addEventListener('storage',e=>{if(e.key===KEY)apply()});
 })();
 </script>

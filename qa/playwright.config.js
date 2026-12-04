@@ -1,6 +1,6 @@
 const { defineConfig } = require('@playwright/test');
 
-const baseURL = process.env.BASE_URL || 'https://adamthomasjanes.com/crush/';
+const baseURL = process.env.BASE_URL || 'https://crush-wine-bar-preview.netlify.app/';
 
 module.exports = defineConfig({
   testDir: './tests',

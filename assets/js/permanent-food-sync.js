@@ -12,7 +12,11 @@ function apply(){
  if(changed)localStorage.setItem(KEY,JSON.stringify(items));
  Object.entries(sectionMap).forEach(([cat,id])=>{
    const mount=document.querySelector(`#${id} .menu-items`);if(!mount)return;
-   const visible=items.filter(x=>x.category===cat&&!x.removed&&!x.hidden&&x.status!=='Draft');
+   const categoryItems=items.filter(x=>x.category===cat);
+   // The public menu includes an approved static baseline. Do not erase it
+   // until this category has been explicitly managed in the dashboard.
+   if(!categoryItems.length)return;
+   const visible=categoryItems.filter(x=>!x.removed&&!x.hidden&&x.status!=='Draft');
    mount.innerHTML=visible.map(x=>`<article class="${x.unavailable?'menu-item-unavailable':''}"><div><h2>${esc(x.name)}</h2>${x.description?`<p>${esc(x.description)}</p>`:''}${x.unavailable?'<span class="availability-badge">Currently unavailable</span>':''}</div><strong>${esc(x.price)}</strong></article>`).join('');
  });
 }

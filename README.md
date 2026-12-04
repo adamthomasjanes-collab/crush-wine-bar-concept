@@ -1,5 +1,9 @@
 # Crush Wine Bar Concept
 
+[Open the standalone Crush preview](https://crush-wine-bar-preview.netlify.app/).
+
+The preview uses the files from Netlify deploy `6b0d4ae14ca1d3b225110aaf`. Build it with `npm run build`. To update the preview from this linked checkout, run `netlify deploy --prod --dir dist --no-build` after building.
+
 A self-directed wine-bar and hospitality website concept featuring responsive restaurant UX, a browser-based staff dashboard, shared menu-state behavior, and Playwright/Axe QA.
 
 This is independent portfolio work. It is not presented as Crush Wine Bar's live production website or an official endorsement.
@@ -54,7 +58,7 @@ npm run serve:qa
 In a second PowerShell window:
 
 ```powershell
-$env:BASE_URL = "http://127.0.0.1:8767/crush/"
+$env:BASE_URL = "http://127.0.0.1:8767/"
 npm run qa:smoke
 npm run qa:visual
 ```

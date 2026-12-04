@@ -1,16 +1,5 @@
 const header=document.getElementById("siteHeader");
 
-// Match the Pioneer Mill presentation behavior on the restaurant homepage:
-// the concept rail is visible at the page origin, then clears away once the
-// visitor begins browsing so the Crush guest navigation becomes the top rail.
-const presentationRail=document.querySelector('.presentation-nav--auto-hide');
-const syncPresentationRail=()=>{
-  if(!presentationRail) return;
-  document.body.classList.toggle('presentation-nav-hidden',window.scrollY>64);
-};
-syncPresentationRail();
-window.addEventListener('scroll',syncPresentationRail,{passive:true});
-
 const menuButton=document.getElementById("menuButton");
 const mobileNav=document.getElementById("mobileNav");
 

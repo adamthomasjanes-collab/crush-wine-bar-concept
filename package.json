@@ -11,6 +11,8 @@
     "qa:visual:update": "playwright test --config=qa/playwright.config.js --grep @visual --update-snapshots",
     "qa:report": "playwright show-report qa/playwright-report",
     "qa:diagnose-overflow": "playwright test --config=qa/playwright.config.js overflow-diagnostic.spec.js",
+    "build": "node tools/build.js",
+    "preserve:qa": "npm run build",
     "serve:qa": "node tools/serve-qa.js"
   },
   "devDependencies": {

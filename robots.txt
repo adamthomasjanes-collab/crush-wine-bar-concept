@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adamthomasjanes.com/crush/sitemap.xml
+Sitemap: https://crush-wine-bar-preview.netlify.app/sitemap.xml

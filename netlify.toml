@@ -1,0 +1,27 @@
+[build]
+  command = "node tools/build.js"
+  publish = "dist"
+
+[[redirects]]
+  from = "/restaurant/"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self' https://preview--tinychipstudio-review.netlify.app https://tinychipstudio.com https://www.tinychipstudio.com"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self' https://preview--tinychipstudio-review.netlify.app https://tinychipstudio.com https://www.tinychipstudio.com"

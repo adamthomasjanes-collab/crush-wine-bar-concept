@@ -51,3 +51,7 @@ pnpm-debug.log*
 *.bak
 *.old
 *~
+
+# Local Netlify link and publish output
+.netlify/
+dist/
