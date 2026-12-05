@@ -39,3 +39,16 @@ for (const entry of pages) {
   cpSync(path.join(root, entry), path.join(output, entry), { recursive: true });
 }
 writeFileSync(path.join(output, eventPage), eventHtml);
+
+// Guest routes share the measured text correction and an opt-in phone report.
+for (const [page, entry] of [
+  ['index.html', 'assets/js/guest-text.js'],
+  ['menu/index.html', '../assets/js/guest-text.js'],
+  ['drinks/index.html', '../assets/js/guest-text.js'],
+  ['menu/crispy-duck-wings/index.html', '../../assets/js/guest-text.js'],
+  [eventPage, '../../assets/js/guest-text.js']
+]) {
+  const file = path.join(output, page);
+  const script = '<script type="module" src="' + entry + '"></script>';
+  writeFileSync(file, readFileSync(file, 'utf8').replace('</body>', script + '\n</body>'));
+}

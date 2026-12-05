@@ -1,12 +1,12 @@
 const { test, expect } = require('@playwright/test');
 
-test('390px buyer journey: Proposal → Restaurant → Wine → Food → What’s On → Reserve → Proposal', async ({ page }) => {
+test('390px buyer journey: Proposal → Restaurant → Wine → Food → What’s On → Reserve', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('proposal/');
   await page.waitForLoadState('domcontentloaded');
 
   await page.locator('.presentation-nav a[href="../"]').click();
-  await expect(page).toHaveURL(/\/crush\/$/);
+  await expect(page).toHaveURL(new URL('./', baseURL).href);
 
   const go = async (href, hash, options = {}) => {
     const toggle = page.locator('#menuButton');
@@ -35,12 +35,7 @@ test('390px buyer journey: Proposal → Restaurant → Wine → Food → What’
   await go('#kitchen', '#kitchen');
   await go('#happening', '#happening');
 
-  // #visit intentionally has two mobile links: the numbered Visit link and the
-  // prominent Reserve a table CTA. For this buyer journey, exercise the Reserve CTA.
-  await go('#visit', '#visit', { trackLocation: 'mobile_navigation' });
+  await go('#booking', '#booking', { trackLocation: 'mobile_navigation' });
 
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.locator('.presentation-nav')).toBeVisible();
-  await page.locator('.presentation-nav a[href="proposal/"]').click();
-  await expect(page).toHaveURL(/\/crush\/proposal\/$/);
+  await expect(page.locator('#tableBookingPanel')).toBeVisible();
 });

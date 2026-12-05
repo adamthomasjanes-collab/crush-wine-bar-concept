@@ -72,3 +72,55 @@ body:has(.side .site-link) .lifecycle{grid-template-columns:repeat(4,minmax(0,1f
 body:has(.side .site-link) .lifecycle>.content-row{grid-column:1/-1}
 @media(max-width:950px){body:has(.side .site-link) .lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){body:has(.side .site-link) .main{padding:24px 16px 48px}body:has(.side .site-link) .lifecycle{grid-template-columns:1fr}body:has(.side .site-link) .life{border-right:0;border-bottom:1px solid var(--line)}body:has(.side .site-link) .content-row{grid-template-columns:minmax(0,1fr);gap:8px}body:has(.side .site-link) .content-row>:not(:first-child){justify-self:start}body:has(.side .site-link) .site-link{margin:-10px 0 22px 70px}}
+
+/* Allow menu and booking content to reflow when device text grows. */
+@media screen and (max-width: 1100px) {
+  html:has(.crush-nav__dock) {
+    scroll-padding-bottom: calc(max(72px, var(--crush-dock-height, 0px) + 8px) + env(safe-area-inset-bottom));
+  }
+}
+@media screen and (max-width: 860px) {
+  :is(.restaurant-page, .food-page, .wine-page, .event-page) main :is(h1, h2, h3, p, label, button),
+  .dinner-heading h1,
+  .menu-index__grid :is(strong, small) {
+    overflow-wrap: anywhere;
+  }
+  .crush-nav__current strong {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .crush-nav__dock a { min-width: 0; overflow-wrap: anywhere; }
+  .restaurant-page :is(.experience, .wine-section, .booking-section) > *,
+  .restaurant-page :is(.booking-tabs, .guest-fields, .booking-fields, .event-fields) > *,
+  .menu-items article > div {
+    min-width: 0;
+  }
+  .restaurant-page .gathering-title-line { white-space: normal; }
+  .restaurant-page .booking-shell :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .menu-items article { grid-template-columns: minmax(0, 1fr) auto; }
+  .menu-index__grid a {
+    min-width: 0;
+    grid-template-columns: minmax(0, 2rem) minmax(0, 1fr) minmax(0, max-content);
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .restaurant-page :is(.experience, .wine-section, .gatherings-section, .booking-section) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .restaurant-page .wine-section .wine-details-v2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .restaurant-page main :is(h1, h2, h3) :is(span, em),
+  .restaurant-page main :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+  .restaurant-page .gathering-headline { min-width: 0; }
+  .restaurant-page .wine-section .section-action-light {
+    max-width: calc(100% - 3rem);
+    overflow-wrap: anywhere;
+  }
+}

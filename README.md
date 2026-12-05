@@ -1,8 +1,8 @@
 # Crush Wine Bar Concept
 
-[Open the standalone Crush preview](https://crush-wine-bar-preview.netlify.app/).
+[Open the standalone Crush concept](https://crush-wine-bar-preview.netlify.app/).
 
-The preview uses the files from Netlify deploy `6b0d4ae14ca1d3b225110aaf`. Build it with `npm run build`. To update the preview from this linked checkout, run `netlify deploy --prod --dir dist --no-build` after building.
+Build and test locally before sharing a Netlify branch deploy, PR Deploy Preview, or CLI draft. From the linked checkout, build with `npm run build`, then use `netlify deploy --dir dist --no-build` for a draft. Verify the deploy context in Netlify before sharing its review URL. Publish to the main site only when the user explicitly requests a release. See the [project deployment instructions](AGENTS.md#preview-first-netlify-workflow).
 
 A self-directed wine-bar and hospitality website concept featuring responsive restaurant UX, a browser-based staff dashboard, shared menu-state behavior, and Playwright/Axe QA.
 

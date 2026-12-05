@@ -4,6 +4,12 @@
   --type-input: max(16px, 1rem);
 }
 
+/* The measured fallback scales fixed-pixel floors inside these custom properties. */
+html[data-in-app-text-method="measured"] {
+  --type-label: max(calc(14px / var(--in-app-original-scale)), .875rem);
+  --type-input: max(calc(16px / var(--in-app-original-scale)), 1rem);
+}
+
 /* Keep short labels legible without competing with the editorial headings. */
 body :is(.eyebrow, .crush-nav__current span, .crush-nav__current strong,
   .crush-nav__panel a span, .crush-nav__panel-reserve, .crush-nav__dock a,
