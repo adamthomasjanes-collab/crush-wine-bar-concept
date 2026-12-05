@@ -13,7 +13,7 @@ body :is(.eyebrow, .crush-nav__current span, .crush-nav__current strong,
   .footer-note > span, .concept-disclosure, .footer a, .footer .tcs-badge,
   .event-time, .weekly-feature__copy a, .special-feature__meta, .menu-special__meta,
   .event-menu li span, .event-menu li em, .menu-section__heading > p,
-  .menu-index__number, .menu-index__grid small, .menu-items article > strong,
+  .menu-index__number, .menu-index__grid small,
   .wine-meta, .wine-sweetness, .wine-sweetness__name, .lightbox-close, .lightbox-nav,
   .text-button, .special-feature__meta span, .menu-special__meta span,
   .home-tonights-special a, .availability-badge, .wine-demo-status) {
@@ -34,6 +34,14 @@ body .crush-nav__directions { background: #cda967; color: #2e1017; }
 body :is(.booking-shell input, .booking-shell select, .booking-shell textarea,
   .menu-jump__select select) { font-size: var(--type-input) !important; }
 body:is(.food-page, .wine-page) footer { font-size: var(--type-label); }
+
+/* Menu reading text and food prices share the same phone scale. */
+.food-page .menu-items article > div > p,
+.wine-page .wine-items article > p,
+.food-page .menu-items article > strong {
+  font-size: max(16px, 1rem);
+  line-height: 1.5;
+}
 
 /* Keep the sign visible while allowing the card to grow with its copy. */
 @media (max-width: 800px) {
