@@ -31,6 +31,7 @@ body .crush-nav__dock {
 body .crush-nav__dock a { padding-inline: 3px; letter-spacing: .012em; white-space: normal; }
 body .crush-nav__dock b { font-size: 1em; }
 body .crush-nav__directions { background: #cda967; color: #2e1017; }
+.booking-shell label { font-weight: 600; }
 body :is(.booking-shell input, .booking-shell select, .booking-shell textarea,
   .menu-jump__select select) { font-size: var(--type-input) !important; }
 body:is(.food-page, .wine-page) footer { font-size: var(--type-label); }
